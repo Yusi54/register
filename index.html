@@ -580,6 +580,38 @@ body{background:var(--bg)}
 .face,.face.qb{background:var(--card)}
 .tcard{background:color-mix(in srgb,var(--fc) 9%,var(--card))}
 .tcard.ex{background:color-mix(in srgb,var(--fc) 16%,var(--card))}
+
+/* ====================== PRÜFUNG ÜBEN ====================== */
+.sim-start{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between; background:var(--card); border-radius:22px; box-shadow:var(--sh); border-top:5px solid var(--fc); padding:22px 24px; margin-bottom:8px}
+.sim-start>div:first-child{flex:1 1 380px; min-width:0}
+.sim-start h2{font-size:22px; font-weight:800; margin:6px 0 4px}
+.sim-start p{color:var(--soft); margin:0; max-width:62ch}
+.tipps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px}
+.tipps div{background:var(--card); border-radius:18px; box-shadow:var(--sh); padding:14px 16px; font-size:14.5px; line-height:1.5}
+.tipps b{display:block; color:var(--fci); margin-bottom:4px}
+.bsp{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
+.bsp div{background:var(--fct); border-radius:16px; padding:13px 15px; font-size:14px; line-height:1.45}
+.bsp b{font-size:15px} .bsp p{margin:4px 0 6px} .bsp small{color:var(--fci); font-weight:600}
+.ans{width:100%; min-height:90px; font-family:inherit; font-size:15px; line-height:1.5; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 12px; color:var(--ink); resize:vertical; margin-top:6px}
+.ans:focus{outline:2px solid var(--fc); outline-offset:1px}
+.ansl{margin:12px 0 0; font-size:12.5px}
+.chk{list-style:none; padding:0; margin:6px 0 0}
+.chk li{margin:4px 0} .chk label{display:flex; gap:9px; align-items:flex-start; font-size:14.5px; color:var(--ink); margin:0; cursor:pointer}
+.chk input{margin-top:3px; width:17px; height:17px; accent-color:var(--fc); flex:none}
+details.mod{margin-top:12px} details.mod>summary{cursor:pointer; font-weight:700; color:var(--fci); list-style:none}
+details.mod>summary::before{content:"▸ "} details.mod[open]>summary::before{content:"▾ "}
+details.mod .kern{margin-top:8px}
+.simbar{position:sticky; top:calc(env(safe-area-inset-top,0px) + 64px); z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--card); box-shadow:var(--sh); border-radius:16px; padding:12px 18px; margin:6px 0 14px; font-weight:600}
+.simbar b{font-size:22px; font-variant-numeric:tabular-nums; color:var(--fci)}
+.simbar b.knapp{color:#D4583F}
+.simq{background:var(--card); border-radius:20px; box-shadow:var(--sh); padding:18px 20px; margin-bottom:12px}
+.simq p{margin:8px 0 0; line-height:1.5}
+.sq-h{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.sq-h i{font-style:normal; width:28px; height:28px; border-radius:50%; background:var(--fc); color:#fff; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none}
+.sq-h b{font-size:16px} .sq-h span{margin-left:auto; color:var(--soft); font-size:13px}
+.simq h5,.qa-b h5{margin:14px 0 4px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+.eigen{background:var(--bg); border-radius:12px; padding:10px 12px; font-size:14.5px; margin-top:10px}
+.eigen h5{margin-top:0}
 </style>
 </head>
 <body>
@@ -1964,7 +1996,7 @@ let S = {v:"uebersicht", id:null, kat:"Alle", mod:null, q:"",
 
 const NAV = [{v:"uebersicht",n:"Übersicht"},{v:"termine",n:"Termine"},{v:"pruefungen",n:"Prüfungen"},{v:"methoden",n:"Methoden"},{v:"netz",n:"Wissensnetz"},{v:"projekte",n:"Projekte"},{v:"lernen",n:"Lernen"}];
 function renderNav(){
-  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", briefing:"termine"}[S.v] || S.v;
+  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", simulation:"pruefungen", briefing:"termine"}[S.v] || S.v;
   document.getElementById("nav").innerHTML = NAV.map(x=>
     `<button type="button" data-go="${x.v}" aria-current="${aktiv===x.v}">${x.n}</button>`).join("");
 }
@@ -2723,7 +2755,7 @@ function vPruef(){
       ${p.stoff?`<details><summary>${esc(p.stoffT)}</summary><${p.ol?"ol":"ul"}>${p.stoff.map(x=>`<li>${esc(x)}</li>`).join("")}</${p.ol?"ol":"ul"}></details>`:""}
       ${p.extra?`<details><summary>${esc(p.extraT)}</summary><ol>${p.extra.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
       ${st?`<div class="ready"><span>Bereit für die Prüfung</span><b>${Math.round(st.g/st.t*100)} %</b></div>`+segHtml(st):""}
-      ${p.deck||p.probe?`<div class="acts">${p.deck?`<button class="btn" type="button" data-deck="${p.deck}">Karten lernen · ${st.g}/${st.t}</button>`:""}${p.probe?`<button class="btn l" type="button" data-go="probe">Probeprüfung</button>`:""}</div>`:""}
+      ${p.deck||p.probe?`<div class="acts">${p.deck?`<button class="btn" type="button" data-deck="${p.deck}">Karten lernen · ${st.g}/${st.t}</button>`:""}${p.probe?`<button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>`:""}
     </article>`;
   }).join("");
   const stapel = Object.keys(DECKS).map(k=>{ const d=DECKS[k], s=deckStand(k);
@@ -2800,29 +2832,412 @@ function qBewerte(v){
 function qNav(n){ const T=S.tr; T.i=Math.max(0, Math.min(T.q.length-1, T.i+n)); render(); }
 
 /* ---------- Probeprüfung ---------- */
+const UEBEN = [
+{
+"id": "u01",
+"b": "Block 1",
+"n": "Informations- und Wissensmanagement",
+"p": 3,
+"frage": "Erkläre den Unterschied zwischen Informationsmanagement und Wissensmanagement. Gib je ein Beispiel aus deinem Unternehmen.",
+"kern": "Informationsmanagement sorgt für die richtigen Daten zur richtigen Zeit bei der richtigen Person. Wissensmanagement kümmert sich darum, dass Erfahrung und Können geteilt und genutzt werden.",
+"check": [
+"Informationsmanagement: Planung, Steuerung und Nutzung der Ressource Information",
+"Wissensmanagement: Wissen erkennen, teilen, bewahren und nutzen",
+"Je ein Beispiel aus dem Betrieb"
+],
+"a": "<b>Informationsmanagement</b> plant, steuert und nutzt die Ressource Information: die richtigen Daten zur richtigen Zeit bei der richtigen Person. <i>Bei uns:</i> Das Monitoring und das Ticketsystem liefern dem Support alle Angaben zu einer Störung einer Gemeinde an einem Ort.<br><br><b>Wissensmanagement</b> geht einen Schritt weiter: Es sorgt dafür, dass Erfahrung und Können der Mitarbeitenden geteilt, bewahrt und genutzt werden. <i>Bei uns:</i> Lösungen für wiederkehrende Störungen werden im Wiki festgehalten, damit nicht nur eine Person weiss, wie man sie behebt.<br><br>Ohne Informationsmanagement gibt es kein Wissensmanagement, weil Wissen auf guten Informationen aufbaut."
+},
+{
+"id": "u02",
+"b": "Block 1",
+"n": "Lerntypen",
+"p": 3,
+"frage": "Welche Lerntypen gibt es? Welcher bist du, und wie nutzt du das beim Lernen?",
+"kern": "Visuell, auditiv, kommunikativ, motorisch (haptisch). Den eigenen Typ nennen und eine passende Lernmethode beschreiben.",
+"check": [
+"Lerntypen nennen (visuell, auditiv, kommunikativ, motorisch)",
+"Eigenen Lerntyp begründen",
+"Konkrete Lernmethode für den eigenen Typ"
+],
+"a": "Man unterscheidet vier Lerntypen: <b>visuell</b> (lernt über Bilder, Grafiken, Mindmaps), <b>auditiv</b> (über Zuhören und lautes Sprechen), <b>kommunikativ</b> (über Gespräche und Diskussionen) und <b>motorisch</b> oder haptisch (über eigenes Tun und Ausprobieren). Die meisten Menschen sind eine Mischung.<br><br><i>Beispiel:</i> Ich bin eher ein motorischer und kommunikativer Typ. Neue Systeme lerne ich am besten, wenn ich sie in einer Testumgebung selbst einrichte und danach einem Kollegen erkläre. Für die Theorie schreibe ich Karteikarten von Hand und frage mich gegenseitig mit Mitstudierenden ab."
+},
+{
+"id": "u03",
+"b": "Block 2",
+"n": "Persönliches Wissensmanagement",
+"p": 4,
+"frage": "Nenne vier Herausforderungen im persönlichen Wissensmanagement und wie du ihnen begegnest.",
+"kern": "Datenflut filtern, lebenslanges Lernen, Wissen teilen und weitergeben, ehrliche Selbstreflexion.",
+"check": [
+"Datenflut filtern",
+"Lebenslanges Lernen",
+"Wissen teilen und weitergeben",
+"Ehrliche Selbstreflexion",
+"Zu jeder Herausforderung eine eigene Massnahme"
+],
+"a": "<b>1. Datenflut filtern:</b> Ich bekomme täglich viele Mails und Meldungen aus dem Monitoring. Ich arbeite mit Regeln und Ordnern und lese Newsletter nur gesammelt einmal pro Woche.<br><b>2. Lebenslanges Lernen:</b> Die Technik ändert sich laufend. Ich plane fixe Lernzeiten ein, neben der Arbeit zum Beispiel das Studium an der HF.<br><b>3. Wissen teilen:</b> Was ich bei einer Störung herausfinde, schreibe ich ins Wiki, damit die Kollegen es beim nächsten Mal finden.<br><b>4. Selbstreflexion:</b> Ich überprüfe regelmässig, was ich kann und wo Lücken sind, zum Beispiel mit dem Kompetenzportfolio aus Block 2."
+},
+{
+"id": "u04",
+"b": "Block 2",
+"n": "Konditionierung",
+"p": 4,
+"frage": "Erkläre die klassische und die operante Konditionierung und gib je ein Beispiel aus dem Arbeitsalltag.",
+"kern": "Klassisch (Pawlow): Ein neutraler Reiz wird an einen natürlichen gekoppelt, die Reaktion ist unwillkürlich. Operant (Skinner): Die Konsequenz zählt, Belohnung verstärkt ein Verhalten, Strafe schwächt es ab.",
+"check": [
+"Klassisch: Kopplung von Reizen, unwillkürliche Reaktion (Pawlow)",
+"Beispiel klassisch",
+"Operant: Lernen durch Konsequenzen, Belohnung und Strafe (Skinner)",
+"Beispiel operant"
+],
+"a": "Beide gehören zum <b>Behaviorismus</b> (Reiz und Reaktion).<br><br><b>Klassische Konditionierung (Pawlow):</b> Ein neutraler Reiz wird mit einem natürlichen Reiz gekoppelt, bis er allein dieselbe, unwillkürliche Reaktion auslöst. Beim Hund: Glocke plus Futter, später reicht die Glocke. <i>Bei uns:</i> Der Alarmton des Monitorings löst sofort Anspannung aus, weil er oft mit einem Ausfall bei einer Gemeinde verbunden war.<br><br><b>Operante Konditionierung (Skinner):</b> Die Konsequenz eines Verhaltens zählt. Belohnung verstärkt es, Strafe oder Ausbleiben der Belohnung schwächt es ab. <i>Bei uns:</i> Wer eine Lösung sauber im Wiki dokumentiert und dafür im Teammeeting gelobt wird, dokumentiert auch das nächste Mal."
+},
+{
+"id": "u05",
+"b": "Block 2",
+"n": "Kompetenzportfolio",
+"p": 4,
+"frage": "Wozu dient ein Kompetenzportfolio, einerseits für dich selbst und andererseits für dein Unternehmen?",
+"kern": "Für dich: Kompetenzen dokumentieren, Stärken und Lücken erkennen, Bewerbungen. Fürs Unternehmen: Kompetenzmatrix, Abgleich von heutigen Kompetenzen mit künftigen Bedürfnissen.",
+"check": [
+"Für die Person: Kompetenzen dokumentieren (Diplome, Kurse)",
+"Für die Person: Stärken und Schwächen erkennen, daran arbeiten",
+"Für das Unternehmen: Überblick als Kompetenzmatrix",
+"Für das Unternehmen: Abgleich mit künftigem Bedarf"
+],
+"a": "<b>Für mich:</b> Im Kompetenzportfolio halte ich fest, was ich kann, mit Diplomen, Kursen und Erfahrungen. So erkenne ich meine Stärken und meine Lücken und kann gezielt daran arbeiten. Ich nutze es auch für Bewerbungen.<br><br><b>Für das Unternehmen:</b> Die Portfolios mehrerer Mitarbeitender ergeben eine <b>Kompetenzmatrix</b>. Damit sieht die Firma, welches Wissen im Haus ist, und kann es mit den künftigen Bedürfnissen abgleichen: Haben wir die richtigen Leute für die nächsten Herausforderungen?<br><br><i>Bei uns:</i> Eine Matrix würde zeigen, dass nur zwei Personen eine bestimmte Fachanwendung der Gemeinden betreuen können. Das ist ein Risiko, das man mit Schulung oder einer Stellvertretung behebt."
+},
+{
+"id": "u06",
+"b": "Block 3",
+"n": "Ziele des Wissenswürfels",
+"p": 3,
+"frage": "Welche drei Ziele verfolgt ein Unternehmen mit dem Wissenswürfel nach North? Zeige zu jedem Ziel eine Massnahme aus deinem Betrieb.",
+"kern": "Implizit → explizit, individuell → kollektiv, extern → intern.",
+"check": [
+"Implizit → explizit, mit Massnahme",
+"Individuell → kollektiv, mit Massnahme",
+"Extern → intern, mit Massnahme"
+],
+"a": "Der Wissenswürfel hat drei Achsen. Das Unternehmen will Wissen jeweils in die zweite Richtung bewegen:<br><br><b>1. Implizit → explizit:</b> Erfahrungswissen aufschreiben. <i>Bei uns:</i> Ein Techniker hält sein Vorgehen bei einem heiklen Server als Checkliste im Wiki fest.<br><b>2. Individuell → kollektiv:</b> Wissen einer Person im Team verankern. <i>Bei uns:</i> Eine Stellvertretung wird für jede Fachanwendung eingearbeitet.<br><b>3. Extern → intern:</b> Wissen von aussen in die eigenen Abläufe holen. <i>Bei uns:</i> Erkenntnisse aus einer Herstellerschulung werden im Teammeeting weitergegeben und in die Dokumentation übernommen."
+},
+{
+"id": "u07",
+"b": "Block 3",
+"n": "Wissenstreppe strategisch und operativ",
+"p": 4,
+"frage": "Erkläre, wie die Wissenstreppe strategisch und operativ genutzt wird, mit Bezug zu deinem Unternehmen.",
+"kern": "Strategisch, top-down: Was macht uns einzigartig, welche Kompetenzen brauchen wir? Operativ, bottom-up: Daten- und Informationsmanagement aufsetzen, Organisation entwickeln.",
+"check": [
+"Strategisch von oben: Wettbewerbsfähigkeit → welche Kompetenzen und welches Wissen",
+"Operativ von unten: Daten- und Informationsmanagement, Organisation",
+"Bezug zum eigenen Betrieb"
+],
+"a": "Die Wissenstreppe nach North führt von Zeichen über Daten, Informationen, Wissen, Handeln und Kompetenz bis zur Wettbewerbsfähigkeit.<br><br><b>Strategisch (von oben nach unten):</b> Die Geschäftsleitung fragt: Was macht uns einzigartig, und welche Kompetenzen und welches Wissen brauchen wir dafür? <i>Bei uns:</i> Wir wollen der verlässliche IT-Partner der Gemeinden sein. Dafür brauchen wir Fachwissen zu ihren Anwendungen und einen schnellen Support.<br><br><b>Operativ (von unten nach oben):</b> Man baut die Grundlage auf: Wie erfassen und verwalten wir Daten und Informationen, und wie entwickeln wir die Organisation? <i>Bei uns:</i> Monitoring, Ticketsystem und Wiki sorgen dafür, dass aus Daten nutzbares Wissen wird."
+},
+{
+"id": "u08",
+"b": "Block 3",
+"n": "Todesspirale der Wissensbasis",
+"p": 3,
+"frage": "Was ist die Todesspirale einer elektronischen Wissensbasis, und wie verhinderst du sie in deinem Unternehmen?",
+"kern": "Qualität sinkt → Vertrauen sinkt → Nutzung sinkt → keine Investitionen in die Aktualisierung → Qualität sinkt weiter.",
+"check": [
+"Kreislauf korrekt beschreiben",
+"Mindestens zwei Gegenmassnahmen",
+"Bezug zum eigenen Betrieb"
+],
+"a": "Die Todesspirale ist ein Teufelskreis: Die <b>Qualität</b> der Inhalte sinkt, weil sie veralten. Darum <b>vertrauen</b> die Mitarbeitenden der Wissensbasis weniger und <b>nutzen</b> sie seltener. Weil sie kaum genutzt wird, investiert niemand mehr in die <b>Aktualisierung</b>, und die Qualität sinkt weiter.<br><br><b>Gegenmassnahmen bei uns:</b><br>· Für jeden Bereich im Wiki ist eine Person zuständig.<br>· Jeder Artikel hat ein Prüfdatum, alte Einträge werden markiert oder gelöscht.<br>· Nach jeder grösseren Störung wird der passende Artikel aktualisiert, als fester Schritt beim Abschliessen des Tickets."
+},
+{
+"id": "u09",
+"b": "Block 4",
+"n": "Lessons Learned",
+"p": 4,
+"frage": "Beschreibe den Ablauf von Lessons Learned und wende ihn auf ein Projekt in deinem Unternehmen an.",
+"kern": "Sammeln → Analysieren → Dokumentieren → Transferieren, meist am Projektende. Auch Fehler gehören dazu, ohne Sanktionen.",
+"check": [
+"Vier Schritte: sammeln, analysieren, dokumentieren, transferieren",
+"Fehler offen ansprechen ohne Sanktionen",
+"Anwendung auf ein eigenes Projekt"
+],
+"a": "<b>Ablauf:</b> Am Ende eines Projekts werden Erfahrungen <b>gesammelt</b>, <b>analysiert</b> (was lief gut, was nicht, warum?), <b>dokumentiert</b> und an andere <b>weitergegeben</b>. Wichtig ist eine offene Fehlerkultur: Wer Fehler nennt, wird nicht bestraft.<br><br><i>Bei uns, Beispiel Umstellung einer Gemeinde auf ein neues System:</i><br>1. Sammeln: Kurzer Workshop mit Technikern und der Ansprechperson der Gemeinde.<br>2. Analysieren: Die Datenübernahme dauerte länger als geplant, weil Altdaten unsauber waren.<br>3. Dokumentieren: Eintrag im Wiki mit Ursache und Empfehlung.<br>4. Transferieren: Bei der nächsten Gemeinde werden die Altdaten vorher geprüft."
+},
+{
+"id": "u10",
+"b": "Block 4",
+"n": "Storytelling und Best Practice",
+"p": 3,
+"frage": "Erkläre Storytelling und Best Practice Sharing als Wissensinstrumente. Nenne je einen Vor- und Nachteil.",
+"kern": "Storytelling: Kontext bleibt erhalten, aber hoher Aufwand. Best Practice: beste, verglichene und wiederholbare Lösung. Good Practice: hinreichend gut.",
+"check": [
+"Storytelling erklären mit Vor- und Nachteil",
+"Best Practice erklären",
+"Abgrenzung zu Good Practice oder Nachteil Best Practice"
+],
+"a": "<b>Storytelling:</b> Erfahrungen werden als Geschichte weitergegeben. <i>Vorteil:</i> Der Zusammenhang bleibt erhalten, implizites Wissen wird greifbar und bleibt im Gedächtnis. <i>Nachteil:</i> hoher Zeit- und Personalaufwand, keine schnellen Resultate.<br><br><b>Best Practice Sharing:</b> Die beste, mit anderen verglichene und wiederholbare Lösung wird im Unternehmen verbreitet. <i>Vorteil:</i> Nicht jeder muss das Rad neu erfinden. <i>Nachteil:</i> Was an einem Ort am besten ist, passt nicht überall. Eine <b>Good Practice</b> ist hinreichend gut, aber nicht die beste.<br><br><i>Bei uns:</i> Die bewährte Checkliste für die Einrichtung eines neuen Arbeitsplatzes in einer Gemeinde wird für alle Gemeinden übernommen."
+},
+{
+"id": "u11",
+"b": "Block 4",
+"n": "Ziele von Wissensinstrumenten",
+"p": 3,
+"frage": "Welche Ziele verfolgt ein Unternehmen mit Wissensinstrumenten? Nenne dazu ein Instrument, das du in deinem Unternehmen einführen würdest.",
+"kern": "Austausch fördern, Informationsverlust bei einer Kündigung verhindern, Effizienz der Informationsbeschaffung steigern.",
+"check": [
+"Austausch fördern",
+"Verlust bei Kündigung verhindern",
+"Effizienz der Informationsbeschaffung steigern"
+],
+"a": "Aus Sicht des Unternehmens haben Wissensinstrumente drei Ziele:<br><b>1. Austausch fördern:</b> Mitarbeitende lernen voneinander.<br><b>2. Informationsverlust verhindern:</b> Wenn jemand kündigt oder in Pension geht, bleibt sein Wissen im Haus.<br><b>3. Effizienz steigern:</b> Informationen sind schneller gefunden.<br><br><i>Bei uns würde ich eine <b>Wissensstafette</b> einführen:</i> Bevor ein erfahrener Techniker geht, übergibt er sein Wissen in moderierten Gesprächen an die Nachfolge, mit einer Wissenslandkarte und einer Liste der wichtigsten Themen."
+},
+{
+"id": "u12",
+"b": "Block 5",
+"n": "VUCA",
+"p": 4,
+"frage": "Wofür steht VUCA? Erkläre jeden Buchstaben mit einem Beispiel aus dem Umfeld deines Unternehmens.",
+"kern": "Volatility (Unbeständigkeit), Uncertainty (Unsicherheit), Complexity (Komplexität), Ambiguity (Mehrdeutigkeit).",
+"check": [
+"Volatility mit Beispiel",
+"Uncertainty mit Beispiel",
+"Complexity mit Beispiel",
+"Ambiguity mit Beispiel"
+],
+"a": "VUCA beschreibt eine immer dynamischere Welt:<br><b>V – Volatility (Unbeständigkeit):</b> Rahmenbedingungen ändern sich schnell. <i>Bei uns:</i> Hersteller ändern Lizenzmodelle und Preise kurzfristig.<br><b>U – Uncertainty (Unsicherheit):</b> Entwicklungen sind kaum vorhersehbar. <i>Bei uns:</i> Niemand weiss, welche Rolle KI in der Gemeindeverwaltung in fünf Jahren spielt.<br><b>C – Complexity (Komplexität):</b> viele, eng vernetzte Einflussfaktoren. <i>Bei uns:</i> Die Systeme einer Gemeinde hängen voneinander ab, ein Ausfall betrifft gleich mehrere Abteilungen.<br><b>A – Ambiguity (Mehrdeutigkeit):</b> Informationen lassen sich unterschiedlich deuten. <i>Bei uns:</i> Neue Datenschutzvorgaben lassen Spielraum, wie streng sie umzusetzen sind."
+},
+{
+"id": "u13",
+"b": "Block 5",
+"n": "KVP mit PDCA",
+"p": 4,
+"frage": "Erkläre den kontinuierlichen Verbesserungsprozess mit dem PDCA-Zyklus an einem Beispiel aus deinem Betrieb.",
+"kern": "KVP: laufende Verbesserung in kleinen Schritten, ohne Start und Ende. Plan → Do → Check → Act.",
+"check": [
+"KVP erklären: kleine Schritte, laufend, ohne Ende",
+"Plan und Do am Beispiel",
+"Check und Act am Beispiel"
+],
+"a": "Der <b>KVP</b> verbessert Abläufe laufend in kleinen Schritten. Er hat keinen Start und kein Ende. Gesteuert wird er mit dem <b>PDCA-Zyklus</b>.<br><br><i>Bei uns, Beispiel lange Wartezeit bei Passwort-Rücksetzungen:</i><br><b>Plan:</b> Ziel festlegen: Rücksetzungen innert 15 Minuten. Massnahme planen: Self-Service für die Gemeinden.<br><b>Do:</b> Self-Service bei einer Pilotgemeinde einführen.<br><b>Check:</b> Nach einem Monat messen, ob die Wartezeit gesunken ist und weniger Anrufe kommen.<br><b>Act:</b> Wenn es wirkt, für alle Gemeinden einführen. Danach beginnt der Zyklus mit der nächsten Verbesserung."
+},
+{
+"id": "u14",
+"b": "Block 5",
+"n": "Lernende Organisation",
+"p": 4,
+"frage": "Woran erkennst du eine lernende Organisation? Nenne drei Merkmale und beurteile, wie weit dein Unternehmen eine ist.",
+"kern": "Anpassungsfähig, reagiert auf innere und äussere Reize. Merkmale: gemeinsame Vision, Fehlertoleranz, Teamgeist, Prozessorientierung.",
+"check": [
+"Definition: anpassungsfähig, reagiert auf Veränderungen",
+"Drei Merkmale",
+"Ehrliche Beurteilung des eigenen Betriebs mit Begründung"
+],
+"a": "Eine <b>lernende Organisation</b> ist anpassungsfähig: Sie reagiert auf Veränderungen von innen und aussen und verbessert sich laufend.<br><br><b>Merkmale:</b> eine gemeinsame Vision, Fehlertoleranz (aus Fehlern lernen statt Schuldige suchen), Teamgeist und Prozessorientierung.<br><br><b>Beurteilung bei uns:</b> Teilweise. Nach grösseren Störungen besprechen wir, was schiefging, und passen die Checklisten an. Das ist ein Ansatz. Es fehlt aber eine verbindliche Routine, und Wissen bleibt oft bei einzelnen Personen. Mit festen Lessons Learned und einem gepflegten Wiki würden wir uns stärker in diese Richtung bewegen."
+},
+{
+"id": "u15",
+"b": "Block 5",
+"n": "Informationsflut",
+"p": 2,
+"frage": "Wie kann ein Unternehmen die Informationsflut eindämmen? Nenne zwei Massnahmen.",
+"kern": "Filtern und Automatisieren (z. B. KI fasst zusammen), organisatorisch: Single Source of Truth und klare Regeln.",
+"check": [
+"Technische Massnahme: filtern, automatisieren",
+"Organisatorische Massnahme: eine zentrale Quelle, klare Regeln"
+],
+"a": "<b>1. Filtern und automatisieren:</b> Daten reduzieren, nur Relevantes anzeigen. <i>Bei uns:</i> Das Monitoring meldet nur noch echte Störungen statt jeder Warnung, und KI fasst lange Mails oder Tickets zusammen.<br><br><b>2. Organisatorisch:</b> eine <b>Single Source of Truth</b> und klare Regeln, was wohin gehört. <i>Bei uns:</i> Anleitungen stehen nur im Wiki, nicht zusätzlich in Mails und auf Laufwerken."
+},
+{
+"id": "u16",
+"b": "Block 6",
+"n": "Innovationsmanagement",
+"p": 4,
+"frage": "Beschreibe den Ablauf des Innovationsmanagements und zeige ihn an einer Idee aus deinem Unternehmen.",
+"kern": "Ideen sammeln → bewerten → Produktentwicklung → Tests mit Kunden → Marketing → Vertrieb. «Eine Idee wird erst durch ihre Umsetzung zur Innovation.»",
+"check": [
+"Schritte in der richtigen Reihenfolge",
+"Anwendung auf eine eigene Idee",
+"Merksatz oder Unterschied Idee und Innovation"
+],
+"a": "Innovationsmanagement ist die systematische Planung, Steuerung und Kontrolle von Innovationen. Ablauf:<br><b>Ideen sammeln → Ideen bewerten → Produktentwicklung → Tests mit Kunden → Marketing → Vertrieb.</b><br><br><i>Bei uns, Idee Self-Service-Portal für die Gemeinden:</i><br>Die Idee kommt aus dem Support, weil viele Anrufe nur Passwörter betreffen. Sie wird nach Aufwand und Nutzen bewertet, als Prototyp entwickelt und mit einer Pilotgemeinde getestet. Danach wird sie den anderen Gemeinden vorgestellt und eingeführt.<br><br>Merksatz: «Eine Idee wird erst durch ihre Umsetzung zur Innovation.»"
+},
+{
+"id": "u17",
+"b": "Block 6",
+"n": "Umfeldanalyse für die BSC",
+"p": 4,
+"frage": "Was ist die Voraussetzung für eine Balanced Scorecard? Zeige eine Umfeldanalyse für dein Unternehmen.",
+"kern": "Voraussetzung: Umfeldanalyse. Kernfrage: Worauf müssen wir achten? Vier Felder: intern und extern, jeweils sachlich und sozial.",
+"check": [
+"Voraussetzung Umfeldanalyse nennen",
+"Vier Felder: intern/extern × sachlich/sozial",
+"Je ein Beispiel pro Feld"
+],
+"a": "Voraussetzung für eine BSC ist eine <b>Umfeldanalyse</b>. Die Kernfrage lautet: Worauf müssen wir alles achten? Sie hat vier Felder:<br><br><b>Intern, sachlich:</b> eigene Systeme, Know-how, Infrastruktur. <i>Bei uns:</i> Monitoring, Ticketsystem, Fachwissen zu den Gemeindeanwendungen.<br><b>Intern, sozial:</b> Mitarbeitende, Kultur. <i>Bei uns:</i> kleines Team, Wissen hängt an wenigen Personen.<br><b>Extern, sachlich:</b> Datenschutz, Technik, Gesetze. <i>Bei uns:</i> Datenschutzgesetz, Vorgaben des Kantons, Cyberangriffe auf Gemeinden.<br><b>Extern, sozial:</b> Kunden, Behörden, Öffentlichkeit. <i>Bei uns:</i> Gemeinden als Kunden, Einwohner als indirekt Betroffene."
+}
+];
+const BEISPIELE = [
+{
+"t": "Server fast voll",
+"s": "Monitoring meldet «Server 95 %». Wir erweitern den Speicher, bevor die Gemeinde etwas merkt.",
+"p": "Daten, Information, Wissen · Wissenstreppe · Informationsmanagement"
+},
+{
+"t": "Techniker geht in Pension",
+"s": "Sein Wissen zu einer Fachanwendung steckt nur in seinem Kopf. Lösung: Wissensstafette und Wiki-Einträge.",
+"p": "Implizit/explizit · Individuell/kollektiv · Wissensinstrumente · Probst: Bewahrung"
+},
+{
+"t": "Austausch mit Rorschach",
+"s": "Wir teilen Wissen und Strukturen mit der Gemeinde Rorschach und Umgebung und tauschen uns dauerhaft aus.",
+"p": "Open Innovation · Community of Practice"
+},
+{
+"t": "Wiki für Störungen",
+"s": "Lösungen für wiederkehrende Störungen stehen zentral im Wiki und werden nach jedem Fall nachgeführt.",
+"p": "Explizites Wissen · Todesspirale · TOM · Single Source of Truth"
+},
+{
+"t": "Self-Service für Passwörter",
+"s": "Viele Anrufe betreffen nur Passwörter. Ein Portal entlastet den Support.",
+"p": "KVP mit PDCA · Innovationsmanagement · KPI"
+},
+{
+"t": "Kennzahlen aus Ticketsystem und Monitoring",
+"s": "Reaktionszeit, Verfügbarkeit, Zufriedenheit der Gemeinden, Weiterbildungstage.",
+"p": "KPI · Balanced Scorecard"
+},
+{
+"t": "Neue Datenschutzvorgaben",
+"s": "Wir prüfen neue Gesetze früh und passen die Dienste für die Gemeinden an.",
+"p": "Umweltdynamiken · VUCA · Umfeldanalyse"
+}
+];
+
+/* ====================== PRÜFUNG ÜBEN (INFW, Closed-Book) ====================== */
+const SIM_KEY="hfwi-sim-v1", SIM_MIN=45;
+function simLaden(){ try{ const x=JSON.parse(localStorage.getItem(SIM_KEY)||"null"); if(x&&Array.isArray(x.ids)) return x; }catch(e){} return null; }
+function simSpeichern(){ try{ if(S.sim) localStorage.setItem(SIM_KEY, JSON.stringify(S.sim)); else localStorage.removeItem(SIM_KEY); }catch(e){} }
+function uebNotiz(){ try{ return JSON.parse(localStorage.getItem("hfwi-ueb-v1")||"{}")||{}; }catch(e){ return {}; } }
+function uebNotizSetzen(o){ try{ localStorage.setItem("hfwi-ueb-v1", JSON.stringify(o)); }catch(e){} }
+const uebById = id => UEBEN.find(q=>q.id===id);
+function simNeu(){
+  const pool=UEBEN.slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const blocks=new Set(), wahl=[];
+  pool.forEach(q=>{ if(wahl.length<6 && !blocks.has(q.b)){ wahl.push(q); blocks.add(q.b); } });
+  pool.forEach(q=>{ if(wahl.length<6 && !wahl.includes(q)) wahl.push(q); });
+  wahl.sort((a,b)=>a.b.localeCompare(b.b));
+  S.sim={ids:wahl.map(q=>q.id), start:Date.now(), done:false, ans:{}, chk:{}};
+  simSpeichern();
+}
+const fmtZeit = ms => { const s=Math.max(0,Math.round(ms/1000)); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+function simRest(){ return S.sim ? SIM_MIN*60000-(Date.now()-S.sim.start) : 0; }
+function simPunkte(){
+  let hab=0, tot=0;
+  S.sim.ids.forEach(id=>{ const q=uebById(id); if(!q) return; tot+=q.p; const c=S.sim.chk[id]||[]; hab+=q.p*c.filter(Boolean).length/q.check.length; });
+  return {hab:Math.round(hab*2)/2, tot};
+}
+function checkHtml(q, ziel, gesetzt){
+  return `<ul class="chk">${q.check.map((x,i)=>`<li><label><input type="checkbox" data-${ziel}="${q.id}" data-ci="${i}" ${gesetzt&&gesetzt[i]?"checked":""}> ${esc(x)}</label></li>`).join("")}</ul>`;
+}
 function vProbe(){
-  const tot=PROBE.reduce((a,q)=>a+q.p,0);
+  const tot=PROBE.reduce((a,q)=>a+q.p,0), bl=S.pf||"Alle", notiz=uebNotiz();
+  const bloecke=[...new Set(UEBEN.map(q=>q.b))];
+  const liste=UEBEN.filter(q=>bl==="Alle"||q.b===bl);
+  const laeuft=S.sim&&!S.sim.done;
   return `<div class="fc" style="${fcVar("INFW")}">
   <button class="back" type="button" data-go="pruefungen">← Prüfungen</button>
-  <div class="hero"><h1>Probeprüfung INFW</h1><p>Die sechs Aufgaben der Probeprüfung vom 20.11.2026, total ${tot} Punkte, und elf weitere mögliche Fragen. Erst selbst beantworten, dann aufklappen.</p></div>
-  <div class="acts" style="margin:0 0 22px"><button class="btn" type="button" data-deck="infw">Karteikarten dazu lernen</button></div>
-  <h2 class="sech" style="margin-top:0">Eselsbrücken</h2>
+  <div class="hero"><h1>Prüfung üben</h1><p>Theorieprüfung Info- & Wissensmanagement am 04.12., 17:15 bis 18:00 Uhr, handschriftlich und ohne Hilfsmittel. Laut Dozent kommen andere Fragen als in der Probeprüfung, deshalb hier Übungsfragen zu allen Blöcken.</p></div>
+
+  <section class="sim-start">
+    <div><div class="kicker">Simulation</div><h2>Prüfung unter echten Bedingungen</h2>
+    <p>Sechs zufällige Fragen aus Block 1 bis 6, ${SIM_MIN} Minuten. Am besten auf Papier von Hand schreiben, wie an der Prüfung. Danach mit den Kernpunkten selbst korrigieren.</p></div>
+    <div class="acts" style="margin:0">${laeuft?`<button class="btn" type="button" data-go="simulation">Simulation fortsetzen · ${fmtZeit(simRest())}</button><button class="btn l" type="button" data-sim="neu">Neu starten</button>`:`<button class="btn" type="button" data-sim="neu">Simulation starten</button>`}</div>
+  </section>
+
+  <h2 class="sech">So lernst du ohne Hilfsmittel</h2>
+  <div class="tipps">
+    <div><b>1. Antwortschema</b>Jede Antwort gleich aufbauen: <i>Begriff erklären → Modell oder Theorie nennen → Beispiel «bei uns»</i>. Für eine Praxisfrage gibt es fast immer einen Punkt für das Beispiel.</div>
+    <div><b>2. Wenige Beispiele, viele Fragen</b>Lerne die sieben Beispiele unten auswendig. Jedes passt zu mehreren Theorien, so hast du an der Prüfung immer etwas aus deinem Betrieb parat.</div>
+    <div><b>3. Begriffe mit Eselsbrücken</b>Aufzählungen wie Wissenstreppe, Probst oder BSC mit den Merksätzen lernen und dann einmal von Hand aufschreiben.</div>
+    <div><b>4. Zeit einteilen</b>Rund zwei Minuten pro Punkt. Eine Frage mit 4 Punkten braucht etwa vier bis sechs Sätze. Bei «Nenne zwei» genau zwei sauber erklären.</div>
+  </div>
+
+  <h2 class="sech">Beispiele aus deinem Betrieb<small>auswendig lernen, passen zu vielen Fragen</small></h2>
+  <div class="bsp">${BEISPIELE.map(x=>`<div><b>${esc(x.t)}</b><p>${esc(x.s)}</p><small>Passt zu: ${esc(x.p)}</small></div>`).join("")}</div>
+
+  <h2 class="sech">Übungsfragen<small>${UEBEN.length} neue Fragen, erst selbst antworten, dann aufklappen</small></h2>
+  <div class="chips" style="margin-bottom:10px">${["Alle",...bloecke].map(b=>`<button class="chip" type="button" data-pf="${b}" aria-pressed="${bl===b}">${b}</button>`).join("")}</div>
+  ${liste.map(q=>`<details class="qa-d"><summary><i>${esc(q.b.replace("Block ",""))}</i>${esc(q.n)}<span>${q.p} Punkte</span></summary>
+    <div class="qa-b"><p class="frage">${esc(q.frage)}</p>
+    <label class="ansl" for="ub-${q.id}">Deine Antwort (wird nur in diesem Browser gespeichert)</label>
+    <textarea class="ans" id="ub-${q.id}" data-ub="${q.id}" rows="4">${esc(notiz[q.id]||"")}</textarea>
+    <h5>Kernpunkte: hattest du sie?</h5>${checkHtml(q,"uc",null)}
+    <details class="mod"><summary>Musterantwort zeigen</summary><div class="kern">${esc(q.kern)}</div><div class="model">${q.a}</div></details></div></details>`).join("")}
+
+  <h2 class="sech">Eselsbrücken</h2>
   <div class="bridges">${BRUECKEN.map(b=>`<div class="bridge"><h4>${esc(b[0])}</h4><div class="satz">${b[1]}</div><p>${esc(b[2])}</p></div>`).join("")}</div>
-  <h2 class="sech">Aufgaben mit Musterantwort</h2>
+
+  <h2 class="sech">Probeprüfung vom 20.11.<small>${tot} Punkte, mit Musterantwort</small></h2>
   ${PROBE.map((q,i)=>`<details class="qa-d"><summary><i>${i+1}</i>${esc(q.n)}<span>${q.p} Punkte</span></summary>
     <div class="qa-b"><p class="frage">${esc(q.frage)}</p><div class="kern">${esc(q.kern)}</div>
     <div class="model">${q.a}</div><h5>So gibt es die Punkte</h5><ul>${q.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></details>`).join("")}
-  <h2 class="sech">Weitere mögliche Fragen<small>an der Prüfung kommen wohl andere Fragen als in der Probeprüfung</small></h2>
-  <p class="meta" style="margin:-6px 0 4px">Gleiche Machart wie die Probeprüfung: Theorie aus den Folien von Block 1 bis 6, verbunden mit deinem Unternehmen. Die Auswahl ist eine Vermutung, keine Vorgabe des Dozenten.</p>
+
+  <h2 class="sech">Weitere mögliche Fragen</h2>
   ${WEITERE.map((q,i)=>`<details class="qa-d"><summary><i>${String.fromCharCode(65+i)}</i>${esc(q.n)}<span>mögliche Frage</span></summary>
     <div class="qa-b"><p class="frage">${esc(q.frage)}</p><div class="kern">${esc(q.kern)}</div><div class="model">${q.a}</div></div></details>`).join("")}
-  <p class="meta" style="margin-top:18px">Die Musterantworten sind eigene Formulierungen mit Beispielen aus dem Betrieb, nicht vom Dozenten korrigiert.</p>
+  <p class="meta" style="margin-top:18px">Die Fragen und Musterantworten sind eigene Formulierungen nach den Folien von Block 1 bis 6, nicht vom Dozenten. Die Beispiele aus dem Betrieb sind Vorschläge; nimm, was bei dir wirklich stimmt.</p>
   </div>`;
 }
+function vSim(){
+  if(!S.sim) simNeu();
+  const qs=S.sim.ids.map(uebById).filter(Boolean), tot=qs.reduce((a,q)=>a+q.p,0);
+  if(!S.sim.done) return `<div class="fc" style="${fcVar("INFW")}">
+    <button class="back" type="button" data-go="probe">← Prüfung üben</button>
+    <div class="simbar"><span>Simulation · ${qs.length} Fragen · ${tot} Punkte</span><b id="simtime">${fmtZeit(simRest())}</b></div>
+    <p class="meta">Schreib am besten auf Papier. Das Feld unter jeder Frage ist für Stichworte, falls du am Bildschirm arbeitest.</p>
+    ${qs.map((q,i)=>`<div class="simq"><div class="sq-h"><i>${i+1}</i><b>${esc(q.n)}</b><span>${q.p} Punkte · ${esc(q.b)}</span></div>
+      <p>${esc(q.frage)}</p><textarea class="ans" id="sim-${q.id}" data-sa="${q.id}" rows="5" aria-label="Antwort zu Frage ${i+1}">${esc(S.sim.ans[q.id]||"")}</textarea></div>`).join("")}
+    <div class="acts"><button class="btn" type="button" data-sim="abgeben">Abgeben und korrigieren</button></div></div>`;
+  const pk=simPunkte();
+  return `<div class="fc" style="${fcVar("INFW")}">
+    <button class="back" type="button" data-go="probe">← Prüfung üben</button>
+    <div class="simbar"><span>Selbstkorrektur · Kernpunkte abhaken, die du genannt hast</span><b id="simpkt">${pk.hab} / ${pk.tot} P</b></div>
+    ${qs.map((q,i)=>`<div class="simq"><div class="sq-h"><i>${i+1}</i><b>${esc(q.n)}</b><span>${q.p} Punkte</span></div>
+      <p>${esc(q.frage)}</p>
+      ${S.sim.ans[q.id]?`<div class="eigen"><h5>Deine Antwort</h5>${esc(S.sim.ans[q.id]).replace(/\n/g,"<br>")}</div>`:""}
+      <h5>Kernpunkte</h5>${checkHtml(q,"sc",S.sim.chk[q.id])}
+      <details class="mod"><summary>Musterantwort</summary><div class="model">${q.a}</div></details></div>`).join("")}
+    <p class="meta">Die Punkte sind eine grobe Selbsteinschätzung: Jeder Kernpunkt zählt gleich viel. An der Prüfung gibt es oft Teilpunkte für ein gutes Beispiel.</p>
+    <div class="acts"><button class="btn" type="button" data-sim="neu">Neue Simulation</button><button class="btn l" type="button" data-go="probe">Zurück zu den Übungsfragen</button></div></div>`;
+}
+function simKlick(a){
+  if(a==="neu"){ simNeu(); go("simulation"); return; }
+  if(a==="abgeben"){ document.querySelectorAll("[data-sa]").forEach(t=>{ S.sim.ans[t.dataset.sa]=t.value; }); S.sim.done=true; simSpeichern(); render(); window.scrollTo(0,0); }
+}
+document.addEventListener("input", ev=>{
+  const t=ev.target;
+  if(t.dataset && t.dataset.sa && S.sim){ S.sim.ans[t.dataset.sa]=t.value; simSpeichern(); }
+  if(t.dataset && t.dataset.ub){ const o=uebNotiz(); o[t.dataset.ub]=t.value; uebNotizSetzen(o); }
+});
+document.addEventListener("change", ev=>{
+  const t=ev.target;
+  if(t.dataset && t.dataset.sc && S.sim){ const a=S.sim.chk[t.dataset.sc]||(S.sim.chk[t.dataset.sc]=[]); a[Number(t.dataset.ci)]=t.checked; simSpeichern();
+    const pk=simPunkte(), el=document.getElementById("simpkt"); if(el) el.textContent=pk.hab+" / "+pk.tot+" P"; }
+});
+setInterval(()=>{
+  if(S.v!=="simulation"||!S.sim||S.sim.done) return;
+  const el=document.getElementById("simtime"); if(!el) return;
+  const r=simRest(); el.textContent=r>0?fmtZeit(r):"Zeit um";
+  el.classList.toggle("knapp", r<5*60000);
+}, 1000);
 
 /* ---------- Klicks und Tasten ---------- */
 function klickNeu(b,d){
   if(d.brief){ go("briefing", d.brief); return true; }
+  if(d.sim){ simKlick(d.sim); return true; }
+  if(d.pf){ S.pf=d.pf; render(); return true; }
   if(d.gelesen){ briefGelesenSetzen(d.gelesen); return true; }
   if(d.tf){ S.tf=d.tf; render(); return true; }
   if(d.talt){ S.tAlt=!S.tAlt; render(); return true; }
@@ -2877,7 +3292,7 @@ function anstehend(){
       <div class="an-m">${fmtD(pDatum(lern),true)} · ${relTage(tageBis(pDatum(lern)))}</div>
       <div class="ready" style="margin-top:14px"><span>${st.g} von ${st.t} Karten gewusst</span><b>${Math.round(st.g/st.t*100)} %</b></div>
       ${segHtml(st)}
-      <div class="acts"><button class="btn" type="button" data-deck="${lern.deck}">Karten lernen</button>${lern.probe?`<button class="btn l" type="button" data-go="probe">Probeprüfung</button>`:""}</div>
+      <div class="acts"><button class="btn" type="button" data-deck="${lern.deck}">Karten lernen</button>${lern.probe?`<button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>
     </div>` : "";
   const liste = kommend.slice(0,5).map(p=>{ const n=tageBis(pDatum(p));
     return `<button class="an-row fc" type="button" data-go="pruefungen" style="${fcVar(p.f)}">
@@ -2956,6 +3371,7 @@ function render(){
     case "pruefungen": v.innerHTML = vPruef(); break;
     case "trainer":  if(!S.tr) trStart("infw"); v.innerHTML = vTrainer(); break;
     case "probe":    v.innerHTML = vProbe(); break;
+    case "simulation": v.innerHTML = vSim(); break;
     case "briefing": v.innerHTML = vBriefing(); break;
     case "lernen":   v.innerHTML = vLernen(); { const s=document.getElementById("lernmod"); if(s) s.onchange = e=>{ S.lernMod=e.target.value; S.li=0; S.auf=false; render(); }; } break;
     default:         v.innerHTML = vUebersicht();
@@ -3004,6 +3420,7 @@ document.getElementById("q").addEventListener("input", e=>{ S.q=e.target.value; 
   await store.init();
   S.projekte = await store.projekte();
   S.stat = await store.lern();
+  S.sim = simLaden();
   render();
 })();
 </script>
