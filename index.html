@@ -631,6 +631,10 @@ details.aufk .kern{margin-top:8px}
 .xlow span{background:var(--card); box-shadow:var(--sh); border-radius:99px; padding:7px 14px; font-size:14px}
 .xlow small{color:var(--soft); margin-left:4px}
 @media (max-width:640px){ .xp .z{flex-basis:78px} .xtop{grid-template-columns:1fr} }
+.trbar b{color:var(--ink)} .wieder{color:#D4583F; font-weight:700}
+.schwer{text-align:left; background:var(--bg); border-radius:14px; padding:12px 16px; margin:14px auto 0; max-width:560px}
+.schwer h5{margin:0 0 6px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+.schwer ul{margin:0; padding-left:18px} .schwer li{margin:4px 0; font-size:14.5px} .schwer small{color:#D4583F; margin-left:4px}
 </style>
 </head>
 <body>
@@ -2792,7 +2796,7 @@ function trStart(key, opt){
   const o=Object.assign({tag:"Alle", nur:false, mix:false}, opt||{});
   let k=d.k.filter(c=>(o.tag==="Alle"||c.t===o.tag) && (!o.nur || S.stat[c.id]!==1));
   if(o.mix){ k=k.slice(); for(let i=k.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [k[i],k[j]]=[k[j],k[i]]; } }
-  S.tr={deck:key, tag:o.tag, nur:o.nur, mix:o.mix, q:k.map(c=>c.id), i:0, combo:0, runde:{g:0,u:0,n:0,xp:0}};
+  S.tr={deck:key, tag:o.tag, nur:o.nur, mix:o.mix, q:k.map(c=>c.id), ids:k.map(c=>c.id), i:0, sitzt:{}, fehl:{}, runde:{g:0,u:0,n:0}};
 }
 function vTrainer(){
   const T=S.tr, d=DECKS[T.deck], st=deckStand(T.deck), tags=[...new Set(d.k.map(c=>c.t))];
@@ -2811,18 +2815,21 @@ function vTrainer(){
       <button class="chip" type="button" data-qmix="1" aria-pressed="${T.mix}">Mischen</button>
     </div>`;
   if(T.i >= T.q.length){
-    const r=T.runde, offen=d.k.filter(c=>(T.tag==="Alle"||c.t===T.tag)&&S.stat[c.id]!==1).length;
+    const offen=d.k.filter(c=>(T.tag==="Alle"||c.t===T.tag)&&S.stat[c.id]!==1).length, n=T.ids.length;
+    const erst=T.ids.filter(id=>!T.fehl[id]).length, schwer=T.ids.filter(id=>T.fehl[id]).sort((a,b)=>T.fehl[b]-T.fehl[a]).slice(0,5);
     return `<div class="tr fc" style="${fcVar(d.f)}">${kopf}
       <div class="fertig" style="margin-top:18px">
-        ${T.q.length?`<div class="sterne" aria-label="${Math.round(r.g/T.q.length*3)} von 3 Sternen">${[1,2,3].map(i=>r.g/T.q.length*3>=i-.5?"⭐":"<s>⭐</s>").join("")}</div>`:""}
-        <h2>${T.q.length? (offen? "Runde geschafft":"Alles gewusst") : "Keine Karten in dieser Auswahl"}</h2>
-        <p class="meta">${T.q.length?`Diese Runde: ${r.g} gewusst · ${r.u} unsicher · ${r.n} nochmal`:"Wähle ein anderes Thema oder schalte «Nur offene Karten» aus."}</p>
+        ${n?`<div class="sterne" aria-label="${Math.round(erst/n*3)} von 3 Sternen">${[1,2,3].map(i=>erst/n*3>=i-.5?"⭐":"<s>⭐</s>").join("")}</div>`:""}
+        <h2>${n?"Alle "+n+" Karten sitzen":"Keine Karten in dieser Auswahl"}</h2>
+        <p class="meta">${n?`Beim ersten Versuch gewusst: ${erst} von ${n}.`:"Wähle ein anderes Thema oder schalte «Nur offene Karten» aus."}</p>
+        ${schwer.length?`<div class="schwer"><h5>Diese hatten dir am meisten Mühe, morgen nochmals anschauen</h5><ul>${schwer.map(id=>{ const c=d.k.find(x=>x.id===id); return c?`<li>${esc(c.f)} <small>${T.fehl[id]}× nicht gewusst</small></li>`:""; }).join("")}</ul></div>`:""}
         <div class="acts">${offen?`<button class="btn" type="button" data-qagain="offen">${offen===1?"1 offene Karte":offen+" offene Karten"} nochmals</button>`:""}<button class="btn l" type="button" data-qagain="alle">Alle Karten nochmals</button></div>
       </div></div>`;
   }
   const c=d.k.find(x=>x.id===T.q[T.i]);
   return `<div class="tr fc" style="${fcVar(d.f)}">${kopf}
-    <div class="trbar"><span>Karte ${T.i+1} von ${T.q.length}</span><span><button class="lnk" type="button" data-qnav="-1">← zurück</button> · <button class="lnk" type="button" data-qnav="1">überspringen →</button></span></div>
+    <div class="pseg" style="margin-top:12px" role="img" aria-label="Fortschritt dieser Runde"><i class="g" style="width:${T.ids.length?Object.keys(T.sitzt).length/T.ids.length*100:0}%"></i></div>
+    <div class="trbar"><span><b>${Object.keys(T.sitzt).length} von ${T.ids.length} sitzen</b> · noch ${new Set(T.q.slice(T.i)).size} offen${T.fehl[T.q[T.i]]?' · <span class="wieder">kommt wieder</span>':""}</span><span><button class="lnk" type="button" data-qnav="-1">← zurück</button> · <button class="lnk" type="button" data-qnav="1">überspringen →</button></span></div>
     <div class="qcard" id="qcard" tabindex="0" role="button" aria-label="Karte umdrehen">
       <div class="qin">
         <div class="face qf"><span class="qtag">${esc(c.t)}${c.x?" · Onlinetest":""}</span><div class="qq">${esc(c.f)}</div><div class="qh">Antwort im Kopf formulieren, dann antippen oder Leertaste</div></div>
@@ -2836,6 +2843,7 @@ function vTrainer(){
       <button type="button" class="r2" data-rate="1">Gewusst<small><kbd>3</kbd></small></button>
     </div>
     <p class="meta" style="margin-top:22px">Tastatur: Leertaste dreht um, 1 Nochmal, 2 Unsicher, 3 Gewusst, Pfeiltasten blättern · <button class="lnk" type="button" id="qreset">Stapel zurücksetzen</button></p>
+    <p class="meta">So funktioniert es: «Nochmal» kommt nach drei Karten wieder, «Unsicher» nach sechs. Die Runde ist erst fertig, wenn jede Karte einmal mit «Gewusst» bewertet ist.</p>
   </div>`;
 }
 function qDreh(){
@@ -2845,7 +2853,11 @@ function qDreh(){
 }
 function qBewerte(v){
   const T=S.tr, id=T.q[T.i]; if(!id) return;
-  S.stat[id]=v; T.runde[v===1?"g":v===-1?"u":"n"]++; T.i++;
+  S.stat[id]=v; T.runde[v===1?"g":v===-1?"u":"n"]++;
+  /* Lernmodus wie bei Quizlet: Nicht Gewusstes kommt bald wieder, bis es sitzt */
+  if(v===1) T.sitzt[id]=true;
+  else { T.fehl[id]=(T.fehl[id]||0)+1; delete T.sitzt[id]; T.q.splice(Math.min(T.q.length, T.i+1+(v===0?3:6)), 0, id); }
+  T.i++;
   store.saveLern(S.stat); render();
 }
 function qNav(n){ const T=S.tr; T.i=Math.max(0, Math.min(T.q.length-1, T.i+n)); render(); }
@@ -3169,6 +3181,14 @@ plan:[{"z": "30 Min.", "t": "Hauptthemen lesen", "d": "Die acht Themen mit «hoc
 /* ====================== EXPRESSLERNEN ====================== */
 function exLaden(){ try{ return JSON.parse(localStorage.getItem("hfwi-express-v1")||"{}")||{}; }catch(e){ return {}; } }
 function exSetzen(o){ try{ localStorage.setItem("hfwi-express-v1", JSON.stringify(o)); }catch(e){} }
+(function(){
+  const k=[];
+  EXPRESS.top.forEach((x,i)=>{
+    k.push({id:"x-"+i, t:x.w==="hoch"?"Sehr wahrscheinlich":"Möglich", f:x.t+": Worum geht es?", r:esc(x.k)+"<br><br><b>Merkhilfe:</b> "+esc(x.m)+"<br><b>Bei uns:</b> "+esc(x.b)});
+    x.ids.forEach(id=>{ const q=uebById(id); if(q) k.push({id:"xq-"+id, t:x.w==="hoch"?"Sehr wahrscheinlich":"Möglich", f:q.frage, r:"<b>Das muss rein:</b><br>"+q.check.map(c=>"· "+esc(c)).join("<br>")+"<br><br>"+esc(q.kern)}); });
+  });
+  DECKS.express={f:"INFW", n:"Express: Hauptthemen INFW", sub:"Nur die Themen, die wahrscheinlich drankommen", k};
+})();
 function vExpress(){
   const p=PRUEF.find(x=>x.id==="infw-theorie"), d=pDatum(p), ms=d-new Date(), st=exLaden();
   const h=Math.floor(ms/36e5), m=Math.floor((ms%36e5)/6e4);
@@ -3180,8 +3200,8 @@ function vExpress(){
   <div class="hero"><h1>Expresslernen</h1><p>Theorieprüfung Info- & Wissensmanagement, ${fmtD(d,true)} um ${p.von} Uhr · noch <b>${bis}</b><br>Die Themen der Probeprüfung kommen laut Dozent wohl nicht nochmals, darum liegt der Fokus hier auf allen anderen.</p></div>
 
   <section class="sim-start">
-    <div><div class="kicker">Express-Simulation</div><h2>Sechs Fragen nur aus den Hauptthemen</h2><p>45 Minuten, von Hand auf Papier. Danach mit den Kernpunkten selbst korrigieren.</p></div>
-    <div class="acts" style="margin:0"><button class="btn" type="button" data-sim="express">Express-Simulation starten</button></div>
+    <div><div class="kicker">Lernen und prüfen</div><h2>Erst Karten, dann Simulation</h2><p>Die Karten zu den Hauptthemen kommen so lange wieder, bis du sie weisst. Danach die Simulation: sechs Fragen, 45 Minuten, von Hand auf Papier.</p></div>
+    <div class="acts" style="margin:0"><button class="btn" type="button" data-deck="express">Karten lernen, bis sie sitzen</button><button class="btn l" type="button" data-sim="express">Express-Simulation</button></div>
   </section>
 
   <h2 class="sech">Dein Plan für die nächsten Stunden<small>abhaken, was erledigt ist</small></h2>
