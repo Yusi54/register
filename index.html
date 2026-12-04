@@ -612,6 +612,25 @@ details.mod .kern{margin-top:8px}
 .simq h5,.qa-b h5{margin:14px 0 4px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
 .eigen{background:var(--bg); border-radius:12px; padding:10px 12px; font-size:14.5px; margin-top:10px}
 .eigen h5{margin-top:0}
+
+/* ====================== EXPRESSLERNEN ====================== */
+.xplan{display:grid; gap:8px}
+.xp{display:flex; gap:12px; align-items:flex-start; background:var(--card); box-shadow:var(--sh); border-radius:16px; padding:12px 16px; cursor:pointer; margin:0; color:var(--ink); font-size:14.5px; line-height:1.45}
+.xp input{width:18px; height:18px; margin-top:2px; accent-color:var(--fc); flex:none}
+.xp .z{flex:0 0 96px; font-weight:700; color:var(--fci); font-variant-numeric:tabular-nums}
+.xp b{display:block; font-size:15px}
+.xp.fertig{opacity:.55} .xp.fertig b{text-decoration:line-through}
+.xtop{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px}
+.xt{background:var(--card); box-shadow:var(--sh); border-radius:20px; padding:18px 20px; border-top:4px solid var(--fc); min-width:0}
+.xt-h{display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+.xt h3{font-size:18px; font-weight:800}
+.xt p{margin:8px 0; line-height:1.5}
+.xm{background:var(--fct); border-radius:12px; padding:8px 12px; font-size:14px; margin-top:6px}
+.xm b{display:block; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--fci)}
+.xlow{display:flex; flex-wrap:wrap; gap:8px}
+.xlow span{background:var(--card); box-shadow:var(--sh); border-radius:99px; padding:7px 14px; font-size:14px}
+.xlow small{color:var(--soft); margin-left:4px}
+@media (max-width:640px){ .xp .z{flex-basis:78px} .xtop{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1996,7 +2015,7 @@ let S = {v:"uebersicht", id:null, kat:"Alle", mod:null, q:"",
 
 const NAV = [{v:"uebersicht",n:"Übersicht"},{v:"termine",n:"Termine"},{v:"pruefungen",n:"Prüfungen"},{v:"methoden",n:"Methoden"},{v:"netz",n:"Wissensnetz"},{v:"projekte",n:"Projekte"},{v:"lernen",n:"Lernen"}];
 function renderNav(){
-  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", simulation:"pruefungen", briefing:"termine"}[S.v] || S.v;
+  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", simulation:"pruefungen", express:"pruefungen", briefing:"termine"}[S.v] || S.v;
   document.getElementById("nav").innerHTML = NAV.map(x=>
     `<button type="button" data-go="${x.v}" aria-current="${aktiv===x.v}">${x.n}</button>`).join("");
 }
@@ -2755,7 +2774,7 @@ function vPruef(){
       ${p.stoff?`<details><summary>${esc(p.stoffT)}</summary><${p.ol?"ol":"ul"}>${p.stoff.map(x=>`<li>${esc(x)}</li>`).join("")}</${p.ol?"ol":"ul"}></details>`:""}
       ${p.extra?`<details><summary>${esc(p.extraT)}</summary><ol>${p.extra.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></details>`:""}
       ${st?`<div class="ready"><span>Bereit für die Prüfung</span><b>${Math.round(st.g/st.t*100)} %</b></div>`+segHtml(st):""}
-      ${p.deck||p.probe?`<div class="acts">${p.deck?`<button class="btn" type="button" data-deck="${p.deck}">Karten lernen · ${st.g}/${st.t}</button>`:""}${p.probe?`<button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>`:""}
+      ${p.deck||p.probe?`<div class="acts">${p.deck?`<button class="btn" type="button" data-deck="${p.deck}">Karten lernen · ${st.g}/${st.t}</button>`:""}${p.probe?`<button class="btn l" type="button" data-go="express">Expresslernen</button><button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>`:""}
     </article>`;
   }).join("");
   const stapel = Object.keys(DECKS).map(k=>{ const d=DECKS[k], s=deckStand(k);
@@ -3121,8 +3140,8 @@ function simSpeichern(){ try{ if(S.sim) localStorage.setItem(SIM_KEY, JSON.strin
 function uebNotiz(){ try{ return JSON.parse(localStorage.getItem("hfwi-ueb-v1")||"{}")||{}; }catch(e){ return {}; } }
 function uebNotizSetzen(o){ try{ localStorage.setItem("hfwi-ueb-v1", JSON.stringify(o)); }catch(e){} }
 const uebById = id => UEBEN.find(q=>q.id===id);
-function simNeu(){
-  const pool=UEBEN.slice();
+function simNeu(nur){
+  const pool=(nur?UEBEN.filter(q=>nur.includes(q.id)):UEBEN).slice();
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
   const blocks=new Set(), wahl=[];
   pool.forEach(q=>{ if(wahl.length<6 && !blocks.has(q.b)){ wahl.push(q); blocks.add(q.b); } });
@@ -3141,6 +3160,48 @@ function simPunkte(){
 function checkHtml(q, ziel, gesetzt){
   return `<ul class="chk">${q.check.map((x,i)=>`<li><label><input type="checkbox" data-${ziel}="${q.id}" data-ci="${i}" ${gesetzt&&gesetzt[i]?"checked":""}> ${esc(x)}</label></li>`).join("")}</ul>`;
 }
+const UEBEN_X = [{"id": "u18", "b": "Block 3", "n": "SECI-Modell", "p": 4, "frage": "Beschreibe die vier Formen der Wissensumwandlung nach Nonaka und Takeuchi mit je einem Beispiel aus deinem Betrieb.", "kern": "Sozialisation (implizit → implizit), Externalisierung (implizit → explizit), Kombination (explizit → explizit), Internalisierung (explizit → implizit).", "check": ["Sozialisation mit Beispiel", "Externalisierung mit Beispiel", "Kombination mit Beispiel", "Internalisierung mit Beispiel"], "a": "<b>Sozialisation</b> (implizit → implizit): Ein neuer Techniker schaut einem erfahrenen über die Schulter.<br><b>Externalisierung</b> (implizit → explizit, die wichtigste Phase): Der Erfahrene schreibt sein Vorgehen als Anleitung ins Wiki.<br><b>Kombination</b> (explizit → explizit): Mehrere Anleitungen werden zu einem Betriebshandbuch zusammengeführt.<br><b>Internalisierung</b> (explizit → implizit): Jemand arbeitet nach dem Handbuch, bis er es im Kopf hat (Learning by doing).<br><br>Die vier Phasen bilden zusammen eine Spirale: Das Wissen wächst mit jeder Runde."}, {"id": "u19", "b": "Block 3", "n": "Wissensbausteine nach Probst", "p": 4, "frage": "Nenne die Bausteine des Wissensmanagements nach Probst und zeige an zwei Bausteinen, wo dein Unternehmen steht.", "kern": "Aussen: Wissensziele und Wissensbewertung. Innen: Identifikation, Erwerb, Entwicklung, Verteilung, Nutzung, Bewahrung.", "check": ["Alle acht Bausteine genannt", "Aufteilung äusserer und innerer Kreislauf", "Zwei Bausteine mit Beispiel aus dem Betrieb"], "a": "Die acht Bausteine: <b>Wissensziele</b> und <b>Wissensbewertung</b> bilden den äusseren Kreislauf. Innen liegen <b>Identifikation, Erwerb, Entwicklung, Verteilung, Nutzung und Bewahrung</b>. Merksatz: «Inge erbt eine Villa nahe Bern».<br><br><i>Bei uns:</i><br><b>Verteilung:</b> gut gelöst über das Wiki und die Teammeetings.<br><b>Bewahrung:</b> Schwachstelle. Viel Wissen steckt in den Köpfen einzelner Techniker. Geht jemand, geht das Wissen mit. Massnahme: Wissensstafette und Dokumentationspflicht."}, {"id": "u20", "b": "Block 3", "n": "TOM-Modell", "p": 4, "frage": "Was sagt das TOM-Modell aus? Wende es auf die Einführung eines Wikis in deinem Unternehmen an.", "kern": "Ganzheitliches Wissensmanagement braucht Technik, Organisation und Mensch zusammen.", "check": ["Technik mit Beispiel", "Organisation mit Beispiel", "Mensch mit Beispiel", "Aussage: Technik allein reicht nicht"], "a": "Das TOM-Modell sagt: Wissensmanagement funktioniert nur, wenn <b>Technik, Organisation und Mensch</b> zusammenspielen.<br><br><b>Technik:</b> Das Wiki ist einfach zu bedienen und überall erreichbar.<br><b>Organisation:</b> Es gibt Zuständige, feste Zeit für die Dokumentation und klare Regeln, was wohin gehört.<br><b>Mensch:</b> Die Mitarbeitenden wollen ihr Wissen teilen, es gibt Anerkennung und eine Fehlerkultur.<br><br>Fehlt ein Teil, wird das Wiki nicht genutzt. Das zeigt auch Accenture: Die erste Version scheiterte am reinen Technikfokus."}, {"id": "u21", "b": "Block 2", "n": "Lerntheorien", "p": 4, "frage": "Erkläre drei Lerntheorien und wie du sie beim Einarbeiten neuer Mitarbeitender nutzen würdest.", "kern": "Behaviorismus (Reiz und Reaktion), Kognitivismus (Informationen verarbeiten), Konstruktivismus (Wissen selbst aufbauen).", "check": ["Behaviorismus mit Einsatz", "Kognitivismus mit Einsatz", "Konstruktivismus mit Einsatz"], "a": "<b>Behaviorismus:</b> Lernen durch Reiz, Reaktion und Rückmeldung. <i>Einsatz:</i> sofortiges Lob, wenn ein Ticket sauber gelöst ist.<br><b>Kognitivismus:</b> Lernen als Verarbeiten und Strukturieren von Informationen. <i>Einsatz:</i> Checklisten und Übersichten, die das Wissen ordnen.<br><b>Konstruktivismus:</b> Wissen wird aus eigener Erfahrung selbst aufgebaut. <i>Einsatz:</i> Neue Mitarbeitende lösen früh echte Fälle in einer Testumgebung.<br><br>Ergänzend gibt es den <b>Konnektivismus</b>: Wissen entsteht in Netzwerken."}, {"id": "u22", "b": "Block 6", "n": "Barrieren im Wissensmanagement", "p": 3, "frage": "Nenne drei Barrieren im Wissensmanagement und wie sie zu Erfolgsfaktoren werden. Beziehe dich auf dein Unternehmen.", "kern": "Zeitknappheit, fehlendes Bewusstsein, fehlende Anreize, ungeeignete Tools, Konkurrenz unter Abteilungen.", "check": ["Drei Barrieren genannt", "Zu jeder die Umwandlung in einen Erfolgsfaktor", "Bezug zum Betrieb"], "a": "<b>Zeitknappheit</b> → Freiräume schaffen. <i>Bei uns:</i> Dokumentieren gehört fest zum Abschluss eines Tickets.<br><b>Fehlende Anreize</b> → wissensfördernde Kultur. <i>Bei uns:</i> Gute Wiki-Beiträge werden im Teammeeting erwähnt.<br><b>Ungeeignete Tools</b> → Benutzerfreundlichkeit. <i>Bei uns:</i> ein einziges, einfaches Wiki statt verstreuter Dateien.<br><br>Weitere: fehlendes Bewusstsein → Mitarbeitende einbeziehen; Konkurrenz unter Abteilungen → Partnerkultur fördern."}, {"id": "u23", "b": "Block 6", "n": "Wissensmanagement in der Praxis", "p": 4, "frage": "Was hat Xerox oder Accenture im Wissensmanagement umgesetzt, und was lernst du daraus für dein Unternehmen?", "kern": "Xerox: Communities of Practice, Datenbank Eureka, Mentoren. Accenture: Knowledge Xchange mit klaren Rollen. Lehre: Technik allein reicht nicht.", "check": ["Was wurde umgesetzt", "Warum (Gründe)", "Vorteile", "Lehre für den eigenen Betrieb"], "a": "<b>Accenture</b> baute ab 1992 die weltweite Wissensdatenbank <b>Knowledge Xchange</b>, weil Wissen im Beratungsgeschäft das Produkt ist. Die erste Version war eine offene Sammelstelle und wurde unübersichtlich. Erst mit klaren Rollen (Chief Knowledge Officer, Knowledge Integrator, Knowledge Champion) funktionierte sie. Vorteil: Projekterfahrung wird wiederverwendet, Experten sind schnell gefunden.<br><br><b>Xerox</b> förderte den Austausch der Service-Techniker in Communities of Practice und speicherte Tipps in der Datenbank Eureka. Vorteil: schnellerer, besserer Service.<br><br><b>Lehre für uns:</b> Ein Tool allein genügt nicht. Es braucht Zuständige, Struktur und eine Kultur des Teilens."}];
+UEBEN.push(...UEBEN_X);
+const EXPRESS = {top:[{"w": "hoch", "t": "Wissenstreppe nach North", "k": "Von Zeichen über Daten, Information, Wissen, Handeln, Kompetenz bis zur Wettbewerbsfähigkeit. Strategisch von oben, operativ von unten.", "m": "Zwei Dackel im Wald holen keine Wurst", "b": "Monitoring-Werte werden zu Wissen, wir handeln rechtzeitig, das macht uns für Gemeinden verlässlich.", "ids": ["u07"]}, {"w": "hoch", "t": "SECI-Modell", "k": "Vier Formen der Wissensumwandlung zwischen implizit und explizit. Externalisierung ist die wichtigste.", "m": "S-E-C-I: zeigen, aufschreiben, zusammenführen, verinnerlichen", "b": "Über die Schulter schauen, Wiki-Anleitung schreiben, Handbuch, danach Learning by doing.", "ids": ["u18"]}, {"w": "hoch", "t": "Wissensbausteine nach Probst", "k": "Acht Bausteine. Aussen Ziele und Bewertung, innen Identifikation, Erwerb, Entwicklung, Verteilung, Nutzung, Bewahrung.", "m": "Inge erbt eine Villa nahe Bern", "b": "Schwachstelle Bewahrung: Wissen hängt an einzelnen Technikern.", "ids": ["u19"]}, {"w": "hoch", "t": "TOM-Modell", "k": "Technik, Organisation und Mensch müssen zusammenspielen, sonst scheitert Wissensmanagement.", "m": "Ein Tool allein reicht nie", "b": "Wiki braucht Zuständige, Zeit und Leute, die teilen wollen.", "ids": ["u20"]}, {"w": "hoch", "t": "Lerntheorien und Konditionierung", "k": "Behaviorismus, Kognitivismus, Konstruktivismus. Klassische Konditionierung (Pawlow) und operante (Skinner).", "m": "Reiz → Reaktion · verarbeiten · selbst aufbauen", "b": "Lob für gute Doku (operant), Testumgebung für Neue (konstruktivistisch).", "ids": ["u21", "u04"]}, {"w": "hoch", "t": "Wissensinstrumente", "k": "Lessons Learned, Best Practice, Storytelling, Wissensstafette, Wiki. Ziele: Austausch, kein Verlust bei Kündigung, Effizienz.", "m": "Lessons Learned: sammeln, analysieren, dokumentieren, transferieren", "b": "Wissensstafette, bevor ein erfahrener Techniker geht.", "ids": ["u09", "u10", "u11"]}, {"w": "hoch", "t": "Lernende Organisation, KVP, VUCA", "k": "Anpassungsfähige Organisation. KVP in kleinen Schritten mit Plan-Do-Check-Act. VUCA: volatil, unsicher, komplex, mehrdeutig.", "m": "PDCA im Kreis, ohne Ende", "b": "Self-Service für Passwörter als PDCA-Zyklus.", "ids": ["u14", "u13", "u12"]}, {"w": "hoch", "t": "Barrieren im Wissensmanagement", "k": "Zeit, Bewusstsein, Anreize, Tools, Konkurrenz unter Abteilungen. Jede Barriere hat eine Gegenmassnahme.", "m": "Fünf Barrieren, fünf Lösungen", "b": "Dokumentieren als fester Schritt beim Ticketabschluss.", "ids": ["u22"]}, {"w": "mittel", "t": "Xerox und Accenture", "k": "Fallbeispiele aus Block 6: Was umgesetzt, warum, welche Vorteile.", "m": "Technik allein reicht nicht", "b": "Lehre: Zuständige und Struktur für unser Wiki.", "ids": ["u23"]}, {"w": "mittel", "t": "Informations- vs. Wissensmanagement", "k": "Informationsmanagement: richtige Daten zur richtigen Zeit. Wissensmanagement: Erfahrung teilen und nutzen.", "m": "Ohne Informationsmanagement kein Wissensmanagement", "b": "Ticketsystem und Monitoring gegenüber Wiki.", "ids": ["u01"]}, {"w": "mittel", "t": "Innovationsmanagement und KPI", "k": "Ablauf von der Idee bis zum Vertrieb. KPI: messbar, beeinflussbar, zielverbunden, mit Bewertungsstufen.", "m": "Eine Idee wird erst durch Umsetzung zur Innovation", "b": "Self-Service-Portal als Idee aus dem Support. KPI Reaktionszeit.", "ids": ["u16"]}, {"w": "mittel", "t": "Persönliches Wissensmanagement", "k": "Datenflut filtern, lebenslang lernen, Wissen teilen, Selbstreflexion. Dazu Lerntypen.", "m": "Filtern, lernen, teilen, reflektieren", "b": "Mailregeln, fixe Lernzeiten, Wiki-Einträge.", "ids": ["u03", "u02"]}, {"w": "mittel", "t": "Todesspirale der Wissensbasis", "k": "Qualität sinkt, Vertrauen sinkt, Nutzung sinkt, keine Pflege, Qualität sinkt weiter.", "m": "Ein Teufelskreis mit vier Stationen", "b": "Zuständige und Prüfdatum für jeden Wiki-Artikel.", "ids": ["u08"]}],
+low:[{"t": "Information definieren", "q": "Aufgabe 1 der Probeprüfung"}, {"t": "Drei Kompetenzen", "q": "Aufgabe 2"}, {"t": "Wissenswürfel: drei Gegensatzpaare", "q": "Aufgabe 3"}, {"t": "Open Innovation", "q": "Aufgabe 4"}, {"t": "Reaktionen auf Umweltdynamiken", "q": "Aufgabe 5"}, {"t": "Balanced Scorecard", "q": "Aufgabe 6"}],
+plan:[{"z": "30 Min.", "t": "Hauptthemen lesen", "d": "Die acht Themen mit «hoch» unten einmal ganz durchlesen, Merksätze laut sagen."}, {"z": "60 Min.", "t": "Auswendig lernen", "d": "Pro Thema: Kernsatz, Merkhilfe und Beispiel bei uns von Hand auf ein Blatt schreiben, ohne hinzuschauen. Danach vergleichen."}, {"z": "10 Min.", "t": "Pause", "d": "Weg vom Bildschirm, etwas essen."}, {"z": "45 Min.", "t": "Express-Simulation", "d": "Sechs Fragen aus den Hauptthemen von Hand auf Papier beantworten, mit Uhr. Danach mit den Kernpunkten korrigieren."}, {"z": "30 Min.", "t": "Lücken schliessen", "d": "Was in der Simulation fehlte, nochmals lesen und aufschreiben. Dazu die Themen mit «mittel» überfliegen."}, {"z": "15 Min.", "t": "Beispiele festigen", "d": "Die sieben Beispiele aus deinem Betrieb im Kopf durchgehen und je zwei passende Theorien nennen."}, {"z": "Letzte 30 Min.", "t": "Ruhig bleiben", "d": "Nur noch die Merksätze lesen. Nichts Neues mehr anfangen."}]};
+
+/* ====================== EXPRESSLERNEN ====================== */
+function exLaden(){ try{ return JSON.parse(localStorage.getItem("hfwi-express-v1")||"{}")||{}; }catch(e){ return {}; } }
+function exSetzen(o){ try{ localStorage.setItem("hfwi-express-v1", JSON.stringify(o)); }catch(e){} }
+function vExpress(){
+  const p=PRUEF.find(x=>x.id==="infw-theorie"), d=pDatum(p), ms=d-new Date(), st=exLaden();
+  const h=Math.floor(ms/36e5), m=Math.floor((ms%36e5)/6e4);
+  const bis = ms>0 ? (h>0?h+" Std. "+m+" Min.":m+" Min.") : "vorbei";
+  const qHtml = id => { const q=uebById(id); if(!q) return ""; return `<details class="mod"><summary>Übungsfrage: ${esc(q.n)} · ${q.p} P</summary>
+    <p class="frage" style="margin:8px 0 6px">${esc(q.frage)}</p>${checkHtml(q,"uc",null)}<div class="model" style="margin-top:10px">${q.a}</div></details>`; };
+  return `<div class="fc" style="${fcVar("INFW")}">
+  <button class="back" type="button" data-go="pruefungen">← Prüfungen</button>
+  <div class="hero"><h1>Expresslernen</h1><p>Theorieprüfung Info- & Wissensmanagement, ${fmtD(d,true)} um ${p.von} Uhr · noch <b>${bis}</b><br>Die Themen der Probeprüfung kommen laut Dozent wohl nicht nochmals, darum liegt der Fokus hier auf allen anderen.</p></div>
+
+  <section class="sim-start">
+    <div><div class="kicker">Express-Simulation</div><h2>Sechs Fragen nur aus den Hauptthemen</h2><p>45 Minuten, von Hand auf Papier. Danach mit den Kernpunkten selbst korrigieren.</p></div>
+    <div class="acts" style="margin:0"><button class="btn" type="button" data-sim="express">Express-Simulation starten</button></div>
+  </section>
+
+  <h2 class="sech">Dein Plan für die nächsten Stunden<small>abhaken, was erledigt ist</small></h2>
+  <div class="xplan">${EXPRESS.plan.map((x,i)=>`<label class="xp${st["p"+i]?" fertig":""}"><input type="checkbox" data-xp="${i}" ${st["p"+i]?"checked":""}><span class="z">${esc(x.z)}</span><span><b>${esc(x.t)}</b>${esc(x.d)}</span></label>`).join("")}</div>
+
+  <h2 class="sech">Hauptthemen<small>meine Einschätzung, keine Vorgabe des Dozenten</small></h2>
+  <div class="xtop">${EXPRESS.top.map(x=>`<article class="xt"><div class="xt-h"><span class="bdg${x.w==="hoch"?"":" l"}">${x.w==="hoch"?"sehr wahrscheinlich":"möglich"}</span><h3>${esc(x.t)}</h3></div>
+    <p>${esc(x.k)}</p><div class="xm"><b>Merkhilfe</b>${esc(x.m)}</div><div class="xm"><b>Bei uns</b>${esc(x.b)}</div>
+    ${x.ids.map(qHtml).join("")}</article>`).join("")}</div>
+
+  <h2 class="sech">Aus der Probeprüfung<small>nur kurz kennen, nicht vertiefen</small></h2>
+  <div class="xlow">${EXPRESS.low.map(x=>`<span>${esc(x.t)} <small>${esc(x.q)}</small></span>`).join("")}</div>
+  <p class="meta" style="margin-top:10px">Die Musterantworten dazu stehen unter <button class="lnk" type="button" data-go="probe">Prüfung üben</button>. Lies sie einmal quer, falls doch eine Variante kommt.</p>
+  </div>`;
+}
+document.addEventListener("change", ev=>{
+  const t=ev.target;
+  if(t.dataset && t.dataset.xp!=null){ const o=exLaden(); o["p"+t.dataset.xp]=t.checked; exSetzen(o); const l=t.closest(".xp"); if(l) l.classList.toggle("fertig", t.checked); }
+});
+
 function vProbe(){
   const tot=PROBE.reduce((a,q)=>a+q.p,0), bl=S.pf||"Alle", notiz=uebNotiz();
   const bloecke=[...new Set(UEBEN.map(q=>q.b))];
@@ -3153,7 +3214,7 @@ function vProbe(){
   <section class="sim-start">
     <div><div class="kicker">Simulation</div><h2>Prüfung unter echten Bedingungen</h2>
     <p>Sechs zufällige Fragen aus Block 1 bis 6, ${SIM_MIN} Minuten. Am besten auf Papier von Hand schreiben, wie an der Prüfung. Danach mit den Kernpunkten selbst korrigieren.</p></div>
-    <div class="acts" style="margin:0">${laeuft?`<button class="btn" type="button" data-go="simulation">Simulation fortsetzen · ${fmtZeit(simRest())}</button><button class="btn l" type="button" data-sim="neu">Neu starten</button>`:`<button class="btn" type="button" data-sim="neu">Simulation starten</button>`}</div>
+    <div class="acts" style="margin:0"><button class="btn l" type="button" data-go="express">Expresslernen</button>${laeuft?`<button class="btn" type="button" data-go="simulation">Simulation fortsetzen · ${fmtZeit(simRest())}</button><button class="btn l" type="button" data-sim="neu">Neu starten</button>`:`<button class="btn" type="button" data-sim="neu">Simulation starten</button>`}</div>
   </section>
 
   <h2 class="sech">So lernst du ohne Hilfsmittel</h2>
@@ -3214,6 +3275,7 @@ function vSim(){
 }
 function simKlick(a){
   if(a==="neu"){ simNeu(); go("simulation"); return; }
+  if(a==="express"){ simNeu([...new Set(EXPRESS.top.filter(x=>x.w==="hoch").flatMap(x=>x.ids))]); go("simulation"); return; }
   if(a==="abgeben"){ document.querySelectorAll("[data-sa]").forEach(t=>{ S.sim.ans[t.dataset.sa]=t.value; }); S.sim.done=true; simSpeichern(); render(); window.scrollTo(0,0); }
 }
 document.addEventListener("input", ev=>{
@@ -3292,7 +3354,7 @@ function anstehend(){
       <div class="an-m">${fmtD(pDatum(lern),true)} · ${relTage(tageBis(pDatum(lern)))}</div>
       <div class="ready" style="margin-top:14px"><span>${st.g} von ${st.t} Karten gewusst</span><b>${Math.round(st.g/st.t*100)} %</b></div>
       ${segHtml(st)}
-      <div class="acts"><button class="btn" type="button" data-deck="${lern.deck}">Karten lernen</button>${lern.probe?`<button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>
+      <div class="acts"><button class="btn" type="button" data-deck="${lern.deck}">Karten lernen</button>${lern.probe?`<button class="btn l" type="button" data-go="express">Expresslernen</button><button class="btn l" type="button" data-go="probe">Prüfung üben</button>`:""}</div>
     </div>` : "";
   const liste = kommend.slice(0,5).map(p=>{ const n=tageBis(pDatum(p));
     return `<button class="an-row fc" type="button" data-go="pruefungen" style="${fcVar(p.f)}">
@@ -3374,6 +3436,7 @@ function render(){
     case "trainer":  if(!S.tr) trStart("infw"); v.innerHTML = vTrainer(); break;
     case "probe":    v.innerHTML = vProbe(); break;
     case "simulation": v.innerHTML = vSim(); break;
+    case "express":  v.innerHTML = vExpress(); break;
     case "briefing": v.innerHTML = vBriefing(); break;
     case "lernen":   v.innerHTML = vLernen(); { const s=document.getElementById("lernmod"); if(s) s.onchange = e=>{ S.lernMod=e.target.value; S.li=0; S.auf=false; render(); }; } break;
     default:         v.innerHTML = vUebersicht();
