@@ -635,6 +635,65 @@ details.aufk .kern{margin-top:8px}
 .schwer{text-align:left; background:var(--bg); border-radius:14px; padding:12px 16px; margin:14px auto 0; max-width:560px}
 .schwer h5{margin:0 0 6px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
 .schwer ul{margin:0; padding-left:18px} .schwer li{margin:4px 0; font-size:14.5px} .schwer small{color:#D4583F; margin-left:4px}
+
+/* ====================== LERNSEITEN ====================== */
+.thema{max-width:820px; margin:0 auto}
+.th-kopf{display:flex; gap:10px; align-items:center} .th-kopf small{color:var(--soft)}
+.th-t{font-size:clamp(28px,4.4vw,40px); font-weight:800; letter-spacing:-0.03em; margin:8px 0 8px; text-wrap:balance}
+.th-kurz{font-size:17px; line-height:1.55; color:var(--ink); max-width:65ch}
+.th-dia{background:var(--card); box-shadow:var(--sh); border-radius:22px; padding:20px; margin:16px 0 12px; display:grid; gap:18px}
+.th-zwei{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.th-fakten{background:var(--card); box-shadow:var(--sh); border-radius:18px; padding:14px 18px; margin-top:12px}
+.th-fakten h5,.d-chips h5,.d-skala h5{margin:0 0 6px; font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+.th-fakten ul{margin:0; padding-left:18px} .th-fakten li{margin:4px 0; line-height:1.5}
+.thq{background:var(--card); box-shadow:var(--sh); border-radius:20px; padding:16px 20px; margin-top:12px; border-left:5px solid var(--fc)}
+.thq p{margin:8px 0 0; font-weight:600; line-height:1.5}
+.th-nav{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:20px}
+.thlist{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px}
+.thbtn{display:flex; flex-direction:column; gap:4px; text-align:left; background:var(--card); border:0; box-shadow:var(--sh); border-radius:18px; padding:14px 16px; cursor:pointer; border-top:4px solid var(--fc); transition:transform .15s}
+.thbtn:hover{transform:translateY(-2px)} .thbtn small{color:var(--soft)} .thbtn b{font-size:16px} .thbtn span{font-size:13.5px; color:var(--fci)}
+/* Grafiken */
+.dsvg{width:100%; max-width:380px; height:auto; display:block; margin:0 auto}
+.d-box{fill:var(--card); stroke:var(--fc); stroke-width:2}
+.d-aus{fill:var(--fct); stroke:var(--fc); stroke-width:1.5; stroke-dasharray:4 3}
+.d-kreis{fill:var(--fc); fill-opacity:.16; stroke:var(--fc); stroke-width:2}
+.d-bogen{fill:none; stroke:var(--fc); stroke-width:2.5} .d-pf{fill:var(--fc)}
+.dsvg text{fill:var(--ink); font-family:inherit; font-size:13px; font-weight:600}
+.dsvg .d-t2{font-size:12.5px; fill:var(--fci)} .dsvg .d-mitte{font-size:15px; font-weight:800; fill:var(--fci)}
+.d-legende{display:grid; gap:4px; font-size:14px} .d-legende b{color:var(--fci)}
+.d-treppe{display:grid; gap:4px}
+.d-treppe .st{display:flex; justify-content:space-between; align-items:center; gap:8px; border-radius:10px; padding:9px 12px; border-left:4px solid var(--fc); min-width:0; margin-left:calc(var(--i) * 8%)}
+.d-treppe b{font-size:14.5px; overflow-wrap:anywhere}
+.d-treppe small{font-size:12px; color:var(--fci); font-weight:600; text-align:right; white-space:nowrap}
+.d-treppe .tr-pf{font-size:12px; color:var(--soft); text-align:right}
+.d-raster{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.d-raster .r{background:var(--fct); border-radius:16px; padding:14px 16px 16px; min-height:96px; display:flex; flex-direction:column; gap:4px; min-width:0; overflow-wrap:anywhere; hyphens:auto}
+.d-raster .r b{font-size:16px; color:var(--fci)} .d-raster .r span{font-size:13.5px; line-height:1.4}
+.d-raster .r1,.d-raster .r3{text-align:right; align-items:flex-end}
+.d-raster .r2,.d-raster .r3{justify-content:flex-end}
+.d-raster .rm{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--fc); color:#fff; font-weight:800; border-radius:99px; padding:8px 14px; font-size:13px; text-align:center; box-shadow:0 0 0 6px var(--card); max-width:42%}
+.d-kette{display:flex; flex-wrap:wrap; align-items:stretch; gap:6px}
+.d-kette>div{background:var(--fct); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; justify-content:center; flex:1 1 90px}
+.d-kette b{font-size:14.5px} .d-kette small{font-size:12px; color:var(--fci); margin-top:2px}
+.d-kette i{font-style:normal; align-self:center; color:var(--fc); font-weight:800}
+.d-paare{display:grid; gap:6px}
+.d-paare .pk,.d-paare .pz{display:grid; grid-template-columns:1fr 28px 1fr; gap:6px; align-items:center}
+.d-paare .pk span{font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+.d-paare .pz span{background:var(--bg); border-radius:12px; padding:10px 12px; font-size:14px}
+.d-paare .pz span.z{background:var(--fct); font-weight:600}
+.d-paare i{font-style:normal; text-align:center; color:var(--fc); font-weight:800}
+.d-spalten,.d-vergleich{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px}
+.d-spalten>div,.d-vergleich>div{background:var(--fct); border-radius:16px; padding:14px 16px}
+.d-spalten b,.d-vergleich b{font-size:16px; color:var(--fci)}
+.d-spalten .fl{background:var(--card); border-radius:10px; padding:6px 10px; margin:8px 0; font-weight:700; text-align:center}
+.d-spalten span{font-size:13.5px; line-height:1.4}
+.d-vergleich ul{margin:8px 0 0; padding-left:18px} .d-vergleich li{margin:3px 0; font-size:14px}
+.d-chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center} .d-chips h5{flex:0 0 100%}
+.d-chips span{background:var(--fct); border-radius:99px; padding:6px 12px; font-size:14px}
+.d-skala>div{display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+.d-skala span{border-radius:10px; padding:8px; font-size:12.5px; text-align:center; color:#fff} .d-skala b{display:block; font-size:13.5px}
+.d-skala .s0{background:#D4583F} .d-skala .s1{background:#D9A21B} .d-skala .s2{background:#2F9E58} .d-skala .s3{background:#1F7A45}
+@media (max-width:640px){ .d-treppe .st{margin-left:calc(var(--i) * 4%); flex-direction:column; align-items:flex-start; gap:1px; padding:7px 10px} .d-treppe small{white-space:normal; text-align:left} .d-raster .r b{font-size:14.5px} .th-zwei{grid-template-columns:1fr} .d-raster .r{min-height:110px; padding:12px} .d-raster .rm{font-size:12px; padding:6px 10px} .d-skala>div{grid-template-columns:1fr 1fr} }
 </style>
 </head>
 <body>
@@ -2019,7 +2078,7 @@ let S = {v:"uebersicht", id:null, kat:"Alle", mod:null, q:"",
 
 const NAV = [{v:"uebersicht",n:"Übersicht"},{v:"termine",n:"Termine"},{v:"pruefungen",n:"Prüfungen"},{v:"methoden",n:"Methoden"},{v:"netz",n:"Wissensnetz"},{v:"projekte",n:"Projekte"},{v:"lernen",n:"Lernen"}];
 function renderNav(){
-  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", simulation:"pruefungen", express:"pruefungen", briefing:"termine"}[S.v] || S.v;
+  const aktiv = {methode:"methoden", projekt:"projekte", trainer:"pruefungen", probe:"pruefungen", simulation:"pruefungen", express:"pruefungen", themen:"pruefungen", thema:"pruefungen", briefing:"termine"}[S.v] || S.v;
   document.getElementById("nav").innerHTML = NAV.map(x=>
     `<button type="button" data-go="${x.v}" aria-current="${aktiv===x.v}">${x.n}</button>`).join("");
 }
@@ -3201,14 +3260,14 @@ function vExpress(){
 
   <section class="sim-start">
     <div><div class="kicker">Lernen und prüfen</div><h2>Erst Karten, dann Simulation</h2><p>Die Karten zu den Hauptthemen kommen so lange wieder, bis du sie weisst. Danach die Simulation: sechs Fragen, 45 Minuten, von Hand auf Papier.</p></div>
-    <div class="acts" style="margin:0"><button class="btn" type="button" data-deck="express">Karten lernen, bis sie sitzen</button><button class="btn l" type="button" data-sim="express">Express-Simulation</button></div>
+    <div class="acts" style="margin:0"><button class="btn" type="button" data-go="themen">Lernseiten mit Grafik</button><button class="btn l" type="button" data-deck="express">Karten lernen, bis sie sitzen</button><button class="btn l" type="button" data-sim="express">Express-Simulation</button></div>
   </section>
 
   <h2 class="sech">Dein Plan für die nächsten Stunden<small>abhaken, was erledigt ist</small></h2>
   <div class="xplan">${EXPRESS.plan.map((x,i)=>`<label class="xp${st["p"+i]?" fertig":""}"><input type="checkbox" data-xp="${i}" ${st["p"+i]?"checked":""}><span class="z">${esc(x.z)}</span><span><b>${esc(x.t)}</b>${esc(x.d)}</span></label>`).join("")}</div>
 
   <h2 class="sech">Hauptthemen<small>meine Einschätzung, keine Vorgabe des Dozenten</small></h2>
-  <div class="xtop">${EXPRESS.top.map(x=>`<article class="xt"><div class="xt-h"><span class="bdg${x.w==="hoch"?"":" l"}">${x.w==="hoch"?"sehr wahrscheinlich":"möglich"}</span><h3>${esc(x.t)}</h3></div>
+  <div class="xtop">${EXPRESS.top.map(x=>`<article class="xt"><div class="xt-h"><span class="bdg${x.w==="hoch"?"":" l"}">${x.w==="hoch"?"sehr wahrscheinlich":"möglich"}</span><h3>${esc(x.t)}</h3></div>${(()=>{ const th=THEMEN.find(t=>t.ub.some(id=>x.ids.includes(id))); return th?`<button class="lnk" type="button" data-thema="${th.id}" style="margin-top:4px">Lernseite mit Grafik öffnen →</button>`:""; })()}
     <p>${esc(x.k)}</p><div class="xm"><b>Merkhilfe</b>${esc(x.m)}</div><div class="xm"><b>Bei uns</b>${esc(x.b)}</div>
     ${x.ids.map(qHtml).join("")}</article>`).join("")}</div>
 
@@ -3222,6 +3281,72 @@ document.addEventListener("change", ev=>{
   if(t.dataset && t.dataset.xp!=null){ const o=exLaden(); o["p"+t.dataset.xp]=t.checked; exSetzen(o); const l=t.closest(".xp"); if(l) l.classList.toggle("fertig", t.checked); }
 });
 
+const THEMEN = [{"id": "wissenstreppe", "t": "Wissenstreppe nach North", "b": "Block 3", "w": "hoch", "kurz": "Die Wissenstreppe zeigt, wie aus einzelnen Zeichen Schritt für Schritt ein Vorteil gegenüber der Konkurrenz wird. Auf jeder Stufe kommt etwas dazu. Von oben gelesen ist sie die Strategie, von unten gelesen die Umsetzung im Alltag.", "dia": [{"typ": "treppe", "items": ["Zeichen", "Daten", "Informationen", "Wissen", "Handeln", "Kompetenz", "Wettbewerbs­fähigkeit"], "plus": ["", "+ Syntax", "+ Bedeutung", "+ Vernetzung, Erfahrung", "+ Anwendung, Wollen", "+ richtig handeln", "+ Einzigartigkeit"]}], "merk": "Zwei Dackel Im Wald Holen Keine Wurst", "bsp": "Monitoring meldet «95 %» (Daten). Der Server einer Gemeinde ist fast voll (Information). Wir wissen, was zu tun ist (Wissen), erweitern rechtzeitig (Handeln) und tun das zuverlässig (Kompetenz). Darum sind wir der verlässliche Partner der Gemeinden (Wettbewerbsfähigkeit).", "fakten": ["Strategisch, von oben: Was macht uns einzigartig? Welche Kompetenzen und welches Wissen brauchen wir?", "Operativ, von unten: Daten- und Informationsmanagement aufsetzen, Organisation entwickeln.", "Wissen allein nützt nichts, erst das Handeln bringt den Wert."], "ub": ["u07"]}, {"id": "seci", "t": "SECI-Modell", "b": "Block 3", "w": "hoch", "kurz": "Nonaka und Takeuchi zeigen, wie Wissen zwischen Köpfen und Papier hin und her wandert. Es gibt vier Wege, und zusammen bilden sie eine Spirale: Mit jeder Runde wächst das Wissen im Unternehmen.", "dia": [{"typ": "raster", "items": [["Sozialisation", "implizit → implizit · zuschauen, mitmachen"], ["Externalisierung", "implizit → explizit · aufschreiben"], ["Internalisierung", "explizit → implizit · selbst anwenden, verinnerlichen"], ["Kombination", "explizit → explizit · zusammenführen"]], "mitte": "Wissens­spirale"}], "merk": "S-E-C-I im Uhrzeigersinn: zuschauen, aufschreiben, zusammenführen, verinnerlichen", "bsp": "Neuer Techniker schaut über die Schulter (S), der Erfahrene schreibt eine Wiki-Anleitung (E), mehrere Anleitungen werden zum Handbuch (C), der Neue arbeitet damit, bis er es im Kopf hat (I).", "fakten": ["Externalisierung ist die wichtigste Phase: Erst dann ist Wissen nicht mehr an eine Person gebunden.", "Auslöser: Feldaufbau (S), Dialog (E), Verbindung expliziten Wissens (C), Learning by doing (I).", "Voraussetzungen für die Spirale: Intention, Autonomie, Fluktuation und kreatives Chaos, Redundanz, Vielfalt."], "ub": ["u18"]}, {"id": "probst", "t": "Wissensbausteine nach Probst", "b": "Block 3", "w": "hoch", "kurz": "Probst, Raub und Romhardt teilen Wissensmanagement in acht Bausteine. Sechs bilden einen inneren Kreislauf, der im Alltag läuft. Die Ziele und die Bewertung liegen aussen herum: Sie geben die Richtung vor und prüfen, ob es wirkt.", "dia": [{"typ": "kreis", "items": ["Identifikation", "Erwerb", "Entwicklung", "Verteilung", "Nutzung", "Bewahrung"], "mitte": "Wissen im Unternehmen", "oben": "Wissensziele", "unten": "Wissensbewertung"}], "merk": "Inge Erbt Eine Villa Nahe Bern (innen) · aussen Ziele und Bewertung", "bsp": "Verteilung klappt bei uns gut über Wiki und Teammeetings. Schwach ist die Bewahrung: Viel Wissen hängt an einzelnen Technikern.", "fakten": ["Identifikation: Welches Wissen haben wir schon?", "Erwerb: Wissen von aussen holen, z. B. Schulung, neue Mitarbeitende.", "Bewahrung: Wissen sichern, damit es bei Austritten nicht verloren geht."], "ub": ["u19"]}, {"id": "tom", "t": "TOM-Modell", "b": "Block 3", "w": "hoch", "kurz": "Wissensmanagement gelingt nur, wenn drei Dinge zusammenpassen: die Technik, die Organisation und der Mensch. Ein Wiki allein bringt nichts, wenn niemand zuständig ist oder niemand sein Wissen teilen will.", "dia": [{"typ": "venn", "items": ["Technik", "Organisation", "Mensch"], "mitte": "Wissens­management", "unter": ["Systeme zum Speichern und Finden", "Prozesse, Rollen, Zeit", "Motivation, Vertrauen, Fehlerkultur"]}], "merk": "Ein Tool allein reicht nie", "bsp": "Wiki einführen: Technik = einfach zu bedienen, Organisation = Zuständige und feste Zeit zum Dokumentieren, Mensch = Anerkennung fürs Teilen.", "fakten": ["Mensch: Motivation durch Anerkennung, Fehlerkultur.", "Organisation: Wissensmanagement ist in Prozesse und Strukturen eingebaut.", "Technik: Systeme zum Speichern, Suchen und Teilen.", "Accenture zeigt es: Die erste Version scheiterte, weil nur auf Technik gesetzt wurde."], "ub": ["u20"]}, {"id": "lerntheorien", "t": "Lerntheorien", "b": "Block 2", "w": "hoch", "kurz": "Lerntheorien erklären, wie Menschen lernen. Der Behaviorismus schaut nur auf Reiz und Reaktion, der Kognitivismus auf das Verarbeiten im Kopf, der Konstruktivismus darauf, dass jeder sein Wissen selbst aufbaut.", "dia": [{"typ": "spalten", "items": [["Behaviorismus", "Reiz → Reaktion", "Lernen durch Belohnung und Strafe. Der Kopf ist eine Blackbox."], ["Kognitivismus", "Information → Verarbeitung", "Lernen als Aufnehmen, Ordnen und Speichern von Informationen."], ["Konstruktivismus", "Erfahrung → eigenes Wissen", "Jeder baut sein Wissen selbst auf, durch Ausprobieren."]]}, {"typ": "vergleich", "items": [["Klassische Konditionierung (Pawlow)", ["Neutraler Reiz wird an natürlichen gekoppelt", "Glocke + Futter, später reicht die Glocke", "Reaktion ist unwillkürlich"]], ["Operante Konditionierung (Skinner)", ["Die Konsequenz zählt", "Belohnung verstärkt, Strafe schwächt ab", "Verhalten wird bewusst angepasst"]]]}], "merk": "Reiz → Reaktion · verarbeiten · selbst aufbauen", "bsp": "Lob für eine saubere Wiki-Anleitung (operant), Checklisten für Neue (kognitivistisch), echte Fälle in der Testumgebung lösen (konstruktivistisch).", "fakten": ["Beide Konditionierungen gehören zum Behaviorismus.", "Konnektivismus: Wissen entsteht in Netzwerken (vierte Theorie aus den Folien)."], "ub": ["u21", "u04"]}, {"id": "instrumente", "t": "Wissensinstrumente", "b": "Block 4", "w": "hoch", "kurz": "Wissensinstrumente sind Methoden, mit denen ein Unternehmen Wissen weitergibt. Ziel: Austausch fördern, kein Wissensverlust bei einer Kündigung, Informationen schneller finden.", "dia": [{"typ": "kreis", "items": ["Sammeln", "Analysieren", "Dokumentieren", "Transferieren"], "mitte": "Lessons Learned"}, {"typ": "chips", "titel": "Weitere Instrumente", "items": ["Best Practice Sharing", "Storytelling", "Wissensstafette", "Wiki", "Intranet", "Dokumentenmanagement"]}], "merk": "Lessons Learned: sammeln, analysieren, dokumentieren, transferieren", "bsp": "Bevor ein erfahrener Techniker in Pension geht: Wissensstafette mit der Nachfolge und Einträge im Wiki.", "fakten": ["Lessons Learned: meist am Projektende, Fehler gehören dazu, ohne Sanktionen.", "Best Practice: die beste, verglichene, wiederholbare Lösung. Good Practice: hinreichend gut.", "Storytelling: Kontext bleibt erhalten, aber hoher Aufwand.", "Wissensstafette: moderierte Übergabe an die Nachfolge vor dem Austritt."], "ub": ["u09", "u10", "u11"]}, {"id": "kvp", "t": "Lernende Organisation, KVP, VUCA", "b": "Block 5", "w": "hoch", "kurz": "Eine lernende Organisation passt sich laufend an. Werkzeug dafür ist der kontinuierliche Verbesserungsprozess (KVP) mit dem PDCA-Zyklus. Nötig ist das, weil die Welt immer unbeständiger wird, beschrieben mit VUCA.", "dia": [{"typ": "kreis", "items": ["Plan", "Do", "Check", "Act"], "mitte": "KVP: läuft immer weiter"}, {"typ": "raster", "items": [["Volatility", "Unbeständigkeit: alles ändert sich schnell"], ["Uncertainty", "Unsicherheit: kaum vorhersehbar"], ["Ambiguity", "Mehrdeutigkeit: lässt sich verschieden deuten"], ["Complexity", "Komplexität: viele vernetzte Faktoren"]], "mitte": "VUCA"}], "merk": "PDCA im Kreis, ohne Ende", "bsp": "Plan: Passwort-Resets schneller machen. Do: Self-Service bei einer Gemeinde testen. Check: Wartezeit gemessen. Act: für alle einführen, dann nächste Verbesserung.", "fakten": ["Merkmale einer lernenden Organisation: gemeinsame Vision, Fehlertoleranz, Teamgeist, Prozessorientierung.", "KVP: kleine Schritte, laufend, ohne Start und Ende."], "ub": ["u14", "u13", "u12"]}, {"id": "barrieren", "t": "Barrieren im Wissensmanagement", "b": "Block 6", "w": "hoch", "kurz": "Fünf Hindernisse tauchen in fast jedem Unternehmen auf. Zu jedem gibt es eine Gegenmassnahme, die aus der Barriere einen Erfolgsfaktor macht.", "dia": [{"typ": "paare", "kopf": ["Barriere", "Erfolgsfaktor"], "items": [["Zeitknappheit", "Freiräume für Wissensarbeit schaffen"], ["Fehlendes Bewusstsein", "Mitarbeitende in Entscheidungen einbeziehen"], ["Fehlende Anreize", "Wissensfördernde Kultur"], ["Ungeeignete Tools", "Einfach und benutzerfreundlich"], ["Konkurrenz unter Abteilungen", "Partnerkultur, keine Abteilungsegoismen"]]}], "merk": "Fünf Barrieren, fünf Lösungen: Zeit, Bewusstsein, Anreize, Tools, Konkurrenz", "bsp": "Dokumentieren als fester Schritt beim Abschluss eines Tickets löst die Zeitknappheit.", "fakten": ["Unterschied: Wissensmanagementprobleme (organisatorisch) und Wissensprobleme (das Wissen selbst fehlt)."], "ub": ["u22"]}, {"id": "praxis", "t": "Xerox und Accenture", "b": "Block 6", "w": "mittel", "kurz": "Zwei Fallbeispiele aus Block 6. Beide zeigen dieselbe Lehre: Technik allein genügt nicht. Erfolg kam erst mit Struktur, Rollen und einer Kultur des Teilens.", "dia": [{"typ": "vergleich", "items": [["Xerox", ["Communities of Practice der Service-Techniker", "Datenbank Eureka für Tipps", "Mentoren für Neue", "Ziel: besserer Service, schnellere Lösungen"]], ["Accenture", ["Wissensdatenbank Knowledge Xchange (ab 1992)", "1. Version: Chaos, alles doppelt", "2. Version: klare Rollen und Struktur", "Ziel: Projekterfahrung weltweit nutzen"]]]}], "merk": "Technik allein reicht nicht (TOM)", "bsp": "Für uns: Das Wiki braucht Zuständige und Regeln, sonst wird es wie die erste Version von Accenture.", "fakten": ["Accenture-Rollen: Chief Knowledge Officer, Knowledge Integrator, Knowledge Champion.", "Xerox: Wissen wurde zuerst als Geschichten in den Pausen geteilt (Storytelling)."], "ub": ["u23"]}, {"id": "infowissen", "t": "Informations- vs. Wissensmanagement", "b": "Block 1", "w": "mittel", "kurz": "Informationsmanagement sorgt dafür, dass die richtigen Daten zur richtigen Zeit bei der richtigen Person sind. Wissensmanagement baut darauf auf: Es sorgt dafür, dass Erfahrung geteilt und genutzt wird.", "dia": [{"typ": "kette", "items": ["Daten", "Information", "Wissen", "Handeln"], "unter": ["Informationsmanagement", "Informationsmanagement", "Wissensmanagement", "Wissensmanagement"]}], "merk": "Ohne Informationsmanagement kein Wissensmanagement", "bsp": "Ticketsystem und Monitoring liefern Informationen. Das Wiki mit gelösten Fällen ist Wissensmanagement.", "fakten": ["Informationsmanagement: Planung, Überwachung, Steuerung und Nutzung der Ressource Information."], "ub": ["u01"]}, {"id": "innovation", "t": "Innovationsmanagement und KPI", "b": "Block 6", "w": "mittel", "kurz": "Innovationsmanagement führt eine Idee systematisch bis zum Markt. KPI sind Kennzahlen, die zeigen, ob ein Ziel erreicht ist. Gute KPI sind messbar, beeinflussbar und mit einem Ziel verbunden.", "dia": [{"typ": "kette", "items": ["Ideen sammeln", "Ideen bewerten", "Entwickeln", "Mit Kunden testen", "Marketing", "Vertrieb"]}, {"typ": "skala", "titel": "KPI mit Bewertungsstufen, Beispiel Reaktionszeit", "items": [["unter 70 %", "schlecht"], ["70–84 %", "genügend"], ["85–94 %", "gut"], ["ab 95 %", "hervorragend"]]}], "merk": "Eine Idee wird erst durch ihre Umsetzung zur Innovation", "bsp": "Idee Self-Service-Portal aus dem Support, Pilot mit einer Gemeinde. KPI: Anteil Tickets mit Antwort innert 4 Stunden.", "fakten": ["Hilti: über 5 % des Umsatzes für Forschung, die Hälfte der Mitarbeitenden direkt bei Kunden.", "KPI erarbeiten: Unternehmensziel → Kennzahl → KPI mit Stufen.", "KPI-Eigenschaften: strategisch, ressourcenorientiert, messbar, beeinflussbar, zielverbunden, transparent."], "ub": ["u16"]}, {"id": "persoenlich", "t": "Persönliches Wissensmanagement", "b": "Block 2", "w": "mittel", "kurz": "Auch jede Person muss ihr eigenes Wissen managen: sich selbst kennen und sich selbst führen. Dazu gehören vier Herausforderungen und der eigene Lerntyp.", "dia": [{"typ": "raster", "items": [["Datenflut filtern", "Regeln, Ordner, Wichtiges zuerst"], ["Lebenslang lernen", "fixe Lernzeiten"], ["Selbstreflexion", "Stärken und Lücken kennen"], ["Wissen teilen", "weitergeben, dokumentieren"]], "mitte": "Ich"}, {"typ": "chips", "titel": "Lerntypen", "items": ["visuell", "auditiv", "kommunikativ", "motorisch"]}], "merk": "Filtern, lernen, teilen, reflektieren", "bsp": "Mailregeln gegen die Flut, fixe Lernzeiten fürs Studium, Lösungen ins Wiki schreiben.", "fakten": ["To-dos: eigene Ziele setzen, eigene Kompetenzen erkennen, eigenes Wissen aufbauen."], "ub": ["u03", "u02"]}, {"id": "todesspirale", "t": "Todesspirale der Wissensbasis", "b": "Block 3", "w": "mittel", "kurz": "Eine elektronische Wissensbasis kann in einen Teufelskreis geraten: Wird sie nicht gepflegt, vertraut ihr niemand mehr, also nutzt sie niemand, also pflegt sie niemand.", "dia": [{"typ": "kreis", "items": ["Qualität sinkt", "Vertrauen sinkt", "Nutzung sinkt", "Keine Pflege"], "mitte": "Teufels­kreis"}], "merk": "Ein Teufelskreis mit vier Stationen", "bsp": "Gegenmittel: Zuständige pro Bereich im Wiki, Prüfdatum pro Artikel, Nachführen beim Ticketabschluss.", "fakten": [], "ub": ["u08"]}, {"id": "information", "t": "Daten, Information, Wissen", "b": "Block 1", "w": "probe", "kurz": "Zeichen werden mit Regeln zu Daten. Daten mit Bedeutung sind Informationen. Vernetzt mit Erfahrung entsteht Wissen.", "dia": [{"typ": "kette", "items": ["Zeichen", "Daten", "Information", "Wissen"], "unter": ["", "+ Syntax", "+ Bedeutung", "+ Erfahrung"]}], "merk": "Daten = was steht da · Information = was es bedeutet · Wissen = was ich damit tue", "bsp": "«SRV 95 %» sind Daten, «Server der Gemeinde fast voll» ist Information, rechtzeitig erweitern ist Wissen.", "fakten": ["Implizites Wissen: im Kopf, schwer zu erklären. Explizites: dokumentiert."], "ub": [], "pr": 0}, {"id": "kompetenzen", "t": "Kompetenzen", "b": "Block 2", "w": "probe", "kurz": "Es gibt vier Arten von Kompetenzen. In der Prüfung zählt: die Art nennen und zeigen, wie du sie einsetzt.", "dia": [{"typ": "raster", "items": [["Fachkompetenz", "Wissen über meinen Bereich"], ["Methodenkompetenz", "wie ich Probleme löse"], ["Sozialkompetenz", "wie ich mit anderen arbeite"], ["Selbstkompetenz", "wie ich mich selbst führe"]], "mitte": "Ich"}], "merk": "Fachmann Macht Seine Sache", "bsp": "Fach: Systeme der Gemeinden. Sozial: kundenorientiert erklären. Selbst: Disziplin aus dem Sport.", "fakten": ["Kompetenzportfolio: für dich (Stärken, Lücken) und fürs Unternehmen (Kompetenzmatrix)."], "ub": ["u05"], "pr": 1}, {"id": "wuerfel", "t": "Wissenswürfel", "b": "Block 3", "w": "probe", "kurz": "Der Wissenswürfel von North ordnet Wissen nach drei Gegensatzpaaren. Das Unternehmen will Wissen jeweils von links nach rechts bewegen.", "dia": [{"typ": "paare", "kopf": ["Ausgangslage", "Ziel"], "items": [["implizit · im Kopf", "explizit · aufgeschrieben"], ["individuell · eine Person", "kollektiv · das Team"], ["extern · von aussen", "intern · in den eigenen Abläufen"]]}], "merk": "Die drei I: implizit, individuell, intern", "bsp": "Anleitung ins Wiki (explizit), Stellvertretung einarbeiten (kollektiv), Herstellerschulung weitergeben (intern).", "fakten": ["Bei intern/extern geht es um die Herkunft, nicht um den Zugriff."], "ub": ["u06"], "pr": 2}, {"id": "openinnovation", "t": "Open Innovation", "b": "Block 4", "w": "probe", "kurz": "Open Innovation öffnet die Innovation nach aussen, mit ausgewählten Partnern. Crowdsourcing öffnet sie für alle.", "dia": [{"typ": "vergleich", "items": [["Open Innovation", ["Ausgewählte, bekannte Partner", "Kunden, Hochschulen, Firmen", "Gemeinsam forschen und entwickeln", "Beispiel: Reifenhersteller mit Hochschule"]], ["Crowdsourcing", ["Offene, unbekannte Masse", "Online-Communities", "Konkrete Aufgabe oder Ideen", "Beispiel: Wikipedia, OpenStreetMap"]]]}], "merk": "Gemeinsam statt einsam", "bsp": "Austausch mit der Gemeinde Rorschach und Umgebung.", "fakten": ["Community of Practice: Gruppe, die sich kennt und dauerhaft voneinander lernt (Block 7)."], "ub": [], "pr": 3}, {"id": "umwelt", "t": "Umweltdynamiken", "b": "Block 5", "w": "probe", "kurz": "Unternehmen müssen auf schnelle Veränderungen reagieren. Aus dem Unterricht gibt es vier Möglichkeiten.", "dia": [{"typ": "raster", "items": [["Managementmethoden", "z. B. strategisches Management"], ["Organisationsstrukturen", "schrittweise anpassen"], ["Kultur", "Vision, Leitbild, Werte"], ["Prozessorientierung", "standardisieren, KVP, ISO"]], "mitte": "Reagieren"}], "merk": "Mein Opa Pflegt Kühe", "bsp": "Neue Datenschutzvorgaben früh prüfen und Dienste anpassen.", "fakten": ["Schwierig, weil Veränderungen schnell kommen, nicht gesehen werden wollen oder viel kosten."], "ub": [], "pr": 4}, {"id": "bsc", "t": "Balanced Scorecard", "b": "Block 6", "w": "probe", "kurz": "Die Balanced Scorecard übersetzt die Strategie in messbare Ziele und Kennzahlen, ausgewogen über vier Perspektiven. Voraussetzung ist eine Umfeldanalyse.", "dia": [{"typ": "raster", "items": [["Finanzen", "Budget, Kosten"], ["Kunden", "Zufriedenheit der Gemeinden"], ["Lernen und Entwicklung", "Weiterbildung"], ["Interne Prozesse", "Reaktionszeit, Verfügbarkeit"]], "mitte": "Strategie"}, {"typ": "kette", "items": ["Lernen", "Prozesse", "Kunden", "Finanzen"]}], "merk": "Von unten: Lernen → Prozesse → Kunden → Finanzen", "bsp": "Ticketsystem und Monitoring liefern die Zahlen für Prozesse und Kunden.", "fakten": ["Umfeldanalyse: intern und extern, jeweils sachlich und sozial."], "ub": ["u17"], "pr": 5}];
+
+/* ====================== LERNSEITEN PRO THEMA ====================== */
+function zeilen(t, max){ const w=String(t).replace(/­/g,"").split(" "), z=[]; let a=""; w.forEach(x=>{ if((a+" "+x).trim().length>max && a){ z.push(a); a=x; } else a=(a+" "+x).trim(); }); if(a) z.push(a); return z; }
+function svgText(x,y,t,max,cls,lh){ const z=zeilen(t,max), h=lh||15, y0=y-(z.length-1)*h/2; return `<text x="${x}" y="${y0}" class="${cls||""}" text-anchor="middle" dominant-baseline="middle">${z.map((l,i)=>`<tspan x="${x}" dy="${i?h:0}">${esc(l)}</tspan>`).join("")}</text>`; }
+function diaKreis(d){
+  const n=d.items.length, R=118, cx=180, cy=180, top=d.oben?52:0, H=360+(d.oben?52:0)+(d.unten?52:0);
+  const pt=a=>[cx+R*Math.cos(a), cy+top+R*Math.sin(a)], ang=i=>-Math.PI/2+2*Math.PI*i/n, off=Math.PI/n*0.55;
+  let s=`<svg viewBox="0 0 360 ${H}" class="dsvg" role="img" aria-label="${esc((d.mitte||"")+": "+d.items.join(", "))}"><defs><marker id="pf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-pf"/></marker></defs>`;
+  if(d.oben){ s+=`<rect x="105" y="4" width="150" height="38" rx="19" class="d-aus"/>`+svgText(180,23,d.oben,20,"d-t2"); }
+  for(let i=0;i<n;i++){ const [x1,y1]=pt(ang(i)+off), [x2,y2]=pt(ang(i+1)-off); s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" class="d-bogen" marker-end="url(#pf)"/>`; }
+  if(d.mitte) s+=svgText(cx,cy+top,d.mitte,14,"d-mitte",17);
+  d.items.forEach((t,i)=>{ const [x,y]=pt(ang(i)); s+=`<rect x="${(x-56).toFixed(1)}" y="${(y-22).toFixed(1)}" width="112" height="44" rx="12" class="d-box"/>`+svgText(x,y,t,14,"d-t"); });
+  if(d.unten){ const y=top+360+8; s+=`<rect x="105" y="${y}" width="150" height="38" rx="19" class="d-aus"/>`+svgText(180,y+19,d.unten,20,"d-t2"); }
+  return s+`</svg>`;
+}
+function diaVenn(d){
+  const c=[[140,130],[220,130],[180,200]];
+  let s=`<svg viewBox="0 0 360 330" class="dsvg" role="img" aria-label="${esc(d.items.join(", "))}">`;
+  c.forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="88" class="d-kreis"/>`; });
+  const lp=[[100,95],[260,95],[180,262]];
+  d.items.forEach((t,i)=>{ s+=svgText(lp[i][0],lp[i][1],t,12,"d-t"); });
+  s+=svgText(180,155,d.mitte,10,"d-mitte",15);
+  return s+`</svg>`+(d.unter?`<div class="d-legende">${d.items.map((t,i)=>`<span><b>${esc(t)}</b> ${esc(d.unter[i])}</span>`).join("")}</div>`:"");
+}
+function diaHtml(d){
+  if(d.typ==="kreis") return diaKreis(d);
+  if(d.typ==="venn") return diaVenn(d);
+  if(d.typ==="treppe"){ const n=d.items.length; return `<div class="d-treppe" role="img" aria-label="${esc(d.items.join(", "))}">${d.items.map((t,i)=>({t,i})).reverse().map(({t,i})=>`<div class="st" style="--i:${i};background:color-mix(in srgb,var(--fc) ${12+i*7}%,var(--card))"><b>${esc(t)}</b>${d.plus[i]?`<small>${esc(d.plus[i])}</small>`:""}</div>`).join("")}<div class="tr-pf">von unten nach oben ↑</div></div>`; }
+  if(d.typ==="raster") return `<div class="d-raster">${d.items.map((x,i)=>`<div class="r r${i}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}${d.mitte?`<div class="rm">${esc(d.mitte)}</div>`:""}</div>`;
+  if(d.typ==="kette") return `<div class="d-kette">${d.items.map((t,i)=>`${i?'<i aria-hidden="true">→</i>':""}<div><b>${esc(t)}</b>${d.unter&&d.unter[i]?`<small>${esc(d.unter[i])}</small>`:""}</div>`).join("")}</div>`;
+  if(d.typ==="paare") return `<div class="d-paare">${d.kopf?`<div class="pk"><span>${esc(d.kopf[0])}</span><span></span><span>${esc(d.kopf[1])}</span></div>`:""}${d.items.map(x=>`<div class="pz"><span>${esc(x[0])}</span><i aria-hidden="true">→</i><span class="z">${esc(x[1])}</span></div>`).join("")}</div>`;
+  if(d.typ==="spalten") return `<div class="d-spalten">${d.items.map(x=>`<div><b>${esc(x[0])}</b><div class="fl">${esc(x[1])}</div><span>${esc(x[2])}</span></div>`).join("")}</div>`;
+  if(d.typ==="vergleich") return `<div class="d-vergleich">${d.items.map(x=>`<div><b>${esc(x[0])}</b><ul>${x[1].map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  if(d.typ==="chips") return `<div class="d-chips"><h5>${esc(d.titel)}</h5>${d.items.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`;
+  if(d.typ==="skala") return `<div class="d-skala"><h5>${esc(d.titel)}</h5><div>${d.items.map((x,i)=>`<span class="s${i}"><b>${esc(x[1])}</b>${esc(x[0])}</span>`).join("")}</div></div>`;
+  return "";
+}
+const wLabel = w => w==="hoch"?"sehr wahrscheinlich":w==="mittel"?"möglich":"war in der Probeprüfung";
+function vThemen(){
+  const g=[["hoch","Sehr wahrscheinlich"],["mittel","Möglich"],["probe","War in der Probeprüfung"]];
+  return `<div class="fc" style="${fcVar("INFW")}"><button class="back" type="button" data-go="express">← Expresslernen</button>
+  <div class="hero"><h1>Lernseiten</h1><p>Ein Thema pro Seite: Grafik, kurze Erklärung, Merkhilfe, Beispiel aus deinem Betrieb und eine Probefrage mit Antwort.</p></div>
+  ${g.map(([w,t])=>`<h2 class="sech">${t}</h2><div class="thlist">${THEMEN.filter(x=>x.w===w).map(x=>`<button class="thbtn" type="button" data-thema="${x.id}"><small>${esc(x.b)}</small><b>${esc(x.t)}</b><span>${esc(x.merk)}</span></button>`).join("")}</div>`).join("")}</div>`;
+}
+function vThema(){
+  const i=THEMEN.findIndex(x=>x.id===S.id), x=THEMEN[i];
+  if(!x) return vThemen();
+  const vor=THEMEN[i-1], nach=THEMEN[i+1];
+  const fragen=x.ub.map(uebById).filter(Boolean);
+  const pr=x.pr!=null?PROBE[x.pr]:null;
+  const frageHtml=(f,p,inhalt)=>`<div class="thq"><div class="sq-h"><i>?</i><b>Probefrage</b><span>${p} Punkte</span></div><p>${esc(f)}</p><details class="aufk"><summary>Antwort zeigen</summary>${inhalt}</details></div>`;
+  return `<div class="fc thema" style="${fcVar("INFW")}">
+  <button class="back" type="button" data-go="themen">← Alle Lernseiten</button>
+  <div class="th-kopf"><span class="bdg${x.w==="hoch"?"":" l"}">${wLabel(x.w)}</span><small>${esc(x.b)}</small></div>
+  <h1 class="th-t">${esc(x.t)}</h1>
+  <p class="th-kurz">${esc(x.kurz)}</p>
+  <section class="th-dia">${x.dia.map(diaHtml).join("")}</section>
+  <div class="th-zwei"><div class="xm"><b>Merkhilfe</b>${esc(x.merk)}</div><div class="xm"><b>Bei uns</b>${esc(x.bsp)}</div></div>
+  ${x.fakten.length?`<div class="th-fakten"><h5>Das solltest du auch wissen</h5><ul>${x.fakten.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
+  ${fragen.map(q=>frageHtml(q.frage,q.p,`<h5>Das muss rein</h5>${checkHtml(q,"uc",null)}<div class="model" style="margin-top:10px">${q.a}</div>`)).join("")}
+  ${pr?frageHtml(pr.frage,pr.p,`<div class="kern">${esc(pr.kern)}</div><div class="model">${pr.a}</div><h5>So gibt es die Punkte</h5><ul>${pr.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`):""}
+  <div class="th-nav">${vor?`<button class="btn l" type="button" data-thema="${vor.id}">← ${esc(vor.t)}</button>`:"<span></span>"}${nach?`<button class="btn" type="button" data-thema="${nach.id}">${esc(nach.t)} →</button>`:`<button class="btn" type="button" data-go="themen">Alle Lernseiten</button>`}</div>
+  </div>`;
+}
+
 function vProbe(){
   const tot=PROBE.reduce((a,q)=>a+q.p,0), bl=S.pf||"Alle", notiz=uebNotiz();
   const bloecke=[...new Set(UEBEN.map(q=>q.b))];
@@ -3234,7 +3359,7 @@ function vProbe(){
   <section class="sim-start">
     <div><div class="kicker">Simulation</div><h2>Prüfung unter echten Bedingungen</h2>
     <p>Sechs zufällige Fragen aus Block 1 bis 6, ${SIM_MIN} Minuten. Am besten auf Papier von Hand schreiben, wie an der Prüfung. Danach mit den Kernpunkten selbst korrigieren.</p></div>
-    <div class="acts" style="margin:0"><button class="btn l" type="button" data-go="express">Expresslernen</button>${laeuft?`<button class="btn" type="button" data-go="simulation">Simulation fortsetzen · ${fmtZeit(simRest())}</button><button class="btn l" type="button" data-sim="neu">Neu starten</button>`:`<button class="btn" type="button" data-sim="neu">Simulation starten</button>`}</div>
+    <div class="acts" style="margin:0"><button class="btn l" type="button" data-go="themen">Lernseiten</button><button class="btn l" type="button" data-go="express">Expresslernen</button>${laeuft?`<button class="btn" type="button" data-go="simulation">Simulation fortsetzen · ${fmtZeit(simRest())}</button><button class="btn l" type="button" data-sim="neu">Neu starten</button>`:`<button class="btn" type="button" data-sim="neu">Simulation starten</button>`}</div>
   </section>
 
   <h2 class="sech">So lernst du ohne Hilfsmittel</h2>
@@ -3319,6 +3444,7 @@ setInterval(()=>{
 function klickNeu(b,d){
   if(d.brief){ go("briefing", d.brief); return true; }
   if(d.sim){ simKlick(d.sim); return true; }
+  if(d.thema){ go("thema", d.thema); return true; }
   if(d.pf){ S.pf=d.pf; render(); return true; }
   if(d.gelesen){ briefGelesenSetzen(d.gelesen); return true; }
   if(d.tf){ S.tf=d.tf; render(); return true; }
@@ -3457,6 +3583,8 @@ function render(){
     case "probe":    v.innerHTML = vProbe(); break;
     case "simulation": v.innerHTML = vSim(); break;
     case "express":  v.innerHTML = vExpress(); break;
+    case "themen":   v.innerHTML = vThemen(); break;
+    case "thema":    v.innerHTML = vThema(); break;
     case "briefing": v.innerHTML = vBriefing(); break;
     case "lernen":   v.innerHTML = vLernen(); { const s=document.getElementById("lernmod"); if(s) s.onchange = e=>{ S.lernMod=e.target.value; S.li=0; S.auf=false; render(); }; } break;
     default:         v.innerHTML = vUebersicht();
