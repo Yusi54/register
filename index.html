@@ -598,9 +598,9 @@ body{background:var(--bg)}
 .chk{list-style:none; padding:0; margin:6px 0 0}
 .chk li{margin:4px 0} .chk label{display:flex; gap:9px; align-items:flex-start; font-size:14.5px; color:var(--ink); margin:0; cursor:pointer}
 .chk input{margin-top:3px; width:17px; height:17px; accent-color:var(--fc); flex:none}
-details.mod{margin-top:12px} details.mod>summary{cursor:pointer; font-weight:700; color:var(--fci); list-style:none}
-details.mod>summary::before{content:"▸ "} details.mod[open]>summary::before{content:"▾ "}
-details.mod .kern{margin-top:8px}
+details.aufk{margin-top:12px} details.aufk>summary{cursor:pointer; font-weight:700; color:var(--fci); list-style:none}
+details.aufk>summary::before{content:"▸ "} details.aufk[open]>summary::before{content:"▾ "}
+details.aufk .kern{margin-top:8px}
 .simbar{position:sticky; top:calc(env(safe-area-inset-top,0px) + 64px); z-index:5; display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--card); box-shadow:var(--sh); border-radius:16px; padding:12px 18px; margin:6px 0 14px; font-weight:600}
 .simbar b{font-size:22px; font-variant-numeric:tabular-nums; color:var(--fci)}
 .simbar b.knapp{color:#D4583F}
@@ -3173,7 +3173,7 @@ function vExpress(){
   const p=PRUEF.find(x=>x.id==="infw-theorie"), d=pDatum(p), ms=d-new Date(), st=exLaden();
   const h=Math.floor(ms/36e5), m=Math.floor((ms%36e5)/6e4);
   const bis = ms>0 ? (h>0?h+" Std. "+m+" Min.":m+" Min.") : "vorbei";
-  const qHtml = id => { const q=uebById(id); if(!q) return ""; return `<details class="mod"><summary>Übungsfrage: ${esc(q.n)} · ${q.p} P</summary>
+  const qHtml = id => { const q=uebById(id); if(!q) return ""; return `<details class="aufk"><summary>Übungsfrage: ${esc(q.n)} · ${q.p} P</summary>
     <p class="frage" style="margin:8px 0 6px">${esc(q.frage)}</p>${checkHtml(q,"uc",null)}<div class="model" style="margin-top:10px">${q.a}</div></details>`; };
   return `<div class="fc" style="${fcVar("INFW")}">
   <button class="back" type="button" data-go="pruefungen">← Prüfungen</button>
@@ -3235,7 +3235,7 @@ function vProbe(){
     <label class="ansl" for="ub-${q.id}">Deine Antwort (wird nur in diesem Browser gespeichert)</label>
     <textarea class="ans" id="ub-${q.id}" data-ub="${q.id}" rows="4">${esc(notiz[q.id]||"")}</textarea>
     <h5>Kernpunkte: hattest du sie?</h5>${checkHtml(q,"uc",null)}
-    <details class="mod"><summary>Musterantwort zeigen</summary><div class="kern">${esc(q.kern)}</div><div class="model">${q.a}</div></details></div></details>`).join("")}
+    <details class="aufk"><summary>Musterantwort zeigen</summary><div class="kern">${esc(q.kern)}</div><div class="model">${q.a}</div></details></div></details>`).join("")}
 
   <h2 class="sech">Eselsbrücken</h2>
   <div class="bridges">${BRUECKEN.map(b=>`<div class="bridge"><h4>${esc(b[0])}</h4><div class="satz">${b[1]}</div><p>${esc(b[2])}</p></div>`).join("")}</div>
@@ -3269,7 +3269,7 @@ function vSim(){
       <p>${esc(q.frage)}</p>
       ${S.sim.ans[q.id]?`<div class="eigen"><h5>Deine Antwort</h5>${esc(S.sim.ans[q.id]).replace(/\n/g,"<br>")}</div>`:""}
       <h5>Kernpunkte</h5>${checkHtml(q,"sc",S.sim.chk[q.id])}
-      <details class="mod"><summary>Musterantwort</summary><div class="model">${q.a}</div></details></div>`).join("")}
+      <details class="aufk"><summary>Musterantwort</summary><div class="model">${q.a}</div></details></div>`).join("")}
     <p class="meta">Die Punkte sind eine grobe Selbsteinschätzung: Jeder Kernpunkt zählt gleich viel. An der Prüfung gibt es oft Teilpunkte für ein gutes Beispiel.</p>
     <div class="acts"><button class="btn" type="button" data-sim="neu">Neue Simulation</button><button class="btn l" type="button" data-go="probe">Zurück zu den Übungsfragen</button></div></div>`;
 }
